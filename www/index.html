@@ -1191,17 +1191,41 @@
       try { localStorage.setItem('monowall_app_favs_v2', JSON.stringify(state.favorites)); } catch (e) {}
     }
 
-    function downloadWallpaper(item, device) {
+    async function downloadWallpaper(item, device) {
       const res = RESOLUTIONS[state.quality][device];
       const off = document.createElement('canvas');
       renderWallpaper(off, res.w, res.h, item);
-      const a = document.createElement('a');
       const slug = (item.name || item.id || 'custom').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      a.download = `monowall-${slug}-${device}-${res.w}x${res.h}.png`;
-      a.href = off.toDataURL('image/png');
+      const fileName = `monowall-${slug}-${device}-${res.w}x${res.h}.png`;
+      const dataUrl = off.toDataURL('image/png');
+
+      // Native Android APK save via Capacitor Filesystem
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+        try {
+          const fs = window.Capacitor.Plugins.Filesystem;
+          const base64Data = dataUrl.split(',')[1];
+          await fs.writeFile({
+            path: `MONO.WALL/${fileName}`,
+            data: base64Data,
+            directory: 'DOCUMENTS',
+            recursive: true
+          });
+          showToast(`Saved to Documents/MONO.WALL`);
+          return;
+        } catch (err) {
+          showToast('Save failed: ' + (err.message || 'Permission error'));
+          return;
+        }
+      }
+
+      // Fallback for PC / Web Browser
+      const a = document.createElement('a');
+      a.download = fileName;
+      a.href = dataUrl;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      showToast('Downloaded PNG');
     }
 
     function renderExploreGrid() {
