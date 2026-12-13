@@ -3,6 +3,7 @@
   "appName": "MONO.WALL",
   "webDir": "www",
   "server": {
+    "url": "https://nhplanet19-glitch.github.io/monowall-app/www/",
     "androidScheme": "https"
   },
   "plugins": {
