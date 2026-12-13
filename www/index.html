@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <title>MONO.WALL — Minimal Wallpapers</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #27272a;
+      height: 4px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      border: 2px solid #09090b;
+    }
+    input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+    }
+    .wall-card {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .wall-card:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#09090b] text-zinc-100 pb-24 selection:bg-zinc-700">
+
+  <!-- Clean Minimal App Bar -->
+  <header class="sticky top-0 z-30 bg-[#09090b]/85 backdrop-blur-xl border-b border-zinc-900">
+    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-xl bg-white text-black flex items-center justify-center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+          </svg>
+        </div>
+        <span class="font-semibold tracking-tight text-base">MONO.WALL</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-ota-check" class="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 transition cursor-pointer">
+          <i data-lucide="bell" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span id="ota-btn-label">New Drops</span>
+          <span id="ota-dot" class="w-2 h-2 rounded-full bg-sky-400"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-4 pt-4">
+
+    <!-- OTA Drop Notification Banner (shown when new wallpapers arrive) -->
+    <div id="ota-banner" class="hidden mb-4 rounded-2xl bg-gradient-to-r from-sky-500/15 via-indigo-500/10 to-zinc-900 border border-sky-500/30 p-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <p id="ota-banner-title" class="text-xs font-semibold text-white truncate">Drop #2 Arrived — 6 New Wallpapers</p>
+          <p class="text-[11px] text-zinc-400 truncate">Synced over-the-air for Phone, Tablet &amp; Windows</p>
+        </div>
+      </div>
+      <button id="btn-ota-dismiss" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-medium text-white shrink-0 cursor-pointer">
+        View
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: EXPLORE (CLEAN CONSUMER FEED)                                -->
+    <!-- =================================================================== -->
+    <section id="view-explore">
+      <!-- Category Pills -->
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-2">
+        <button data-cat="all" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white text-black shrink-0 transition cursor-pointer">All</button>
+        <button data-cat="new" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-zinc-400 hover:text-white shrink-0 transition cursor-pointer">New</button>
+        <button data-cat="amoled" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-zinc-400 hover:text-white shrink-0 transition cursor-pointer">AMOLED</button>
+        <button data-cat="landscape" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-zinc-400 hover:text-white shrink-0 transition cursor-pointer">Landscape</button>
+        <button data-cat="aesthetic" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-zinc-400 hover:text-white shrink-0 transition cursor-pointer">Aesthetic</button>
+        <button data-cat="scenery" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-zinc-400 hover:text-white shrink-0 transition cursor-pointer">Scenery</button>
+        <button data-cat="abstract" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-zinc-400 hover:text-white shrink-0 transition cursor-pointer">Abstract</button>
+      </div>
+
+      <!-- Subtle Catalog Status Row -->
+      <div class="flex items-center justify-between mb-3 px-0.5">
+        <span id="explore-count" class="text-xs text-zinc-500">24 wallpapers • Phone, Tablet &amp; PC</span>
+        <span id="catalog-version-tag" class="text-[11px] font-mono text-zinc-600">Catalog v1.0</span>
+      </div>
+
+      <!-- Clean Visual Wallpaper Grid -->
+      <div id="explore-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: CREATE (SIMPLE GUIDED 3-STEP BUILDER)                        -->
+    <!-- =================================================================== -->
+    <section id="view-create" class="hidden max-w-2xl mx-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h1 class="text-base font-semibold tracking-tight">Create Your Own</h1>
+          <p class="text-xs text-zinc-500">One design, automatically sized for all 3 devices</p>
+        </div>
+        <button id="btn-create-shuffle" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 transition cursor-pointer">
+          <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+          <span>Inspire Me</span>
+        </button>
+      </div>
+
+      <!-- Live Preview Card -->
+      <div class="bg-[#111114] border border-zinc-800/80 rounded-3xl p-4 mb-4 flex flex-col items-center">
+        <!-- Compact Device Toggle -->
+        <div class="flex items-center gap-1 bg-zinc-950 p-1 rounded-full border border-zinc-800/80 mb-4">
+          <button data-cdev="android" class="cdev-btn px-3.5 py-1 rounded-full text-xs font-medium bg-white text-black transition cursor-pointer">Android</button>
+          <button data-cdev="tablet" class="cdev-btn px-3.5 py-1 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition cursor-pointer">Tablet</button>
+          <button data-cdev="windows" class="cdev-btn px-3.5 py-1 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition cursor-pointer">Windows</button>
+        </div>
+
+        <div id="create-frame" class="w-[170px] rounded-[26px] overflow-hidden bg-black p-1.5 border border-zinc-700/80 shadow-2xl transition-all">
+          <div id="create-viewport" class="w-full aspect-[9/20] rounded-[20px] overflow-hidden bg-black">
+            <canvas id="canvas-create" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided Step Pills -->
+      <div class="grid grid-cols-3 gap-1.5 bg-zinc-950 p-1 rounded-2xl border border-zinc-800/80 mb-4">
+        <button data-step="1" class="step-btn py-2 rounded-xl text-xs font-medium bg-zinc-800 text-white transition cursor-pointer">1. Scene</button>
+        <button data-step="2" class="step-btn py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white transition cursor-pointer">2. Colors</button>
+        <button data-step="3" class="step-btn py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white transition cursor-pointer">3. Export</button>
+      </div>
+
+      <!-- Step 1: Scene & Layers -->
+      <div id="create-step-1" class="bg-[#111114] border border-zinc-800/80 rounded-2xl p-4 flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs text-zinc-400">Sky / Backdrop</span>
+            <select id="c-bg-type" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 outline-none cursor-pointer">
+              <option value="gradient">Atmospheric Night</option>
+              <option value="mesh">Silk Aurora Mesh</option>
+              <option value="radial">Center Glow</option>
+              <option value="amoled">Pure AMOLED Black</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs text-zinc-400">Sun / Moon / Aurora</span>
+            <select id="c-celestial" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 outline-none cursor-pointer">
+              <option value="moon">Glowing Moon</option>
+              <option value="crescent">Minimal Crescent</option>
+              <option value="eclipse">AMOLED Eclipse</option>
+              <option value="sliced">Sunset Disc</option>
+              <option value="aurora">Northern Lights</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs text-zinc-400">Landscape / Foreground</span>
+            <select id="c-terrain" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 outline-none cursor-pointer">
+              <option value="triangles">Triangular Mountains</option>
+              <option value="alpine">Detailed Alpine Ridges</option>
+              <option value="dunes">Smooth Dunes</option>
+              <option value="ocean">Ocean Reflection</option>
+              <option value="pines">Pine Forest</option>
+              <option value="grid">Cyber Grid</option>
+              <option value="none">Clean Sky Only</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs text-zinc-400">Minimal Accent</span>
+            <select id="c-overlay" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 outline-none cursor-pointer">
+              <option value="none">None (Pure Minimal)</option>
+              <option value="orbits">Orbital Rings</option>
+              <option value="contours">Topo Contours</option>
+              <option value="orbs">Glass Orbs</option>
+              <option value="frame">Thin Border Frame</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-xs text-zinc-400">Optional Minimal Word / Monogram</span>
+          <input id="c-text" type="text" maxlength="24" placeholder="Leave blank for pure artwork..." class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 outline-none focus:border-zinc-500" />
+        </label>
+      </div>
+
+      <!-- Step 2: Colors & Mood -->
+      <div id="create-step-2" class="hidden bg-[#111114] border border-zinc-800/80 rounded-2xl p-4 flex flex-col gap-4">
+        <div>
+          <span class="text-xs text-zinc-400 block mb-2">Pick a Curated Palette</span>
+          <div id="create-palettes" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-zinc-800/70">
+          <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-xl p-2 cursor-pointer">
+            <input id="c-col-bg" type="color" value="#060c18" class="w-6 h-6 rounded" />
+            <span class="text-xs text-zinc-300">Sky</span>
+          </label>
+          <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-xl p-2 cursor-pointer">
+            <input id="c-col-primary" type="color" value="#172542" class="w-6 h-6 rounded" />
+            <span class="text-xs text-zinc-300">Tone</span>
+          </label>
+          <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-xl p-2 cursor-pointer">
+            <input id="c-col-accent" type="color" value="#60a5fa" class="w-6 h-6 rounded" />
+            <span class="text-xs text-zinc-300">Glow</span>
+          </label>
+        </div>
+        <div class="flex flex-col gap-1.5 pt-1">
+          <div class="flex justify-between text-xs text-zinc-400">
+            <span>Stars Density</span>
+            <span id="c-stars-val" class="font-mono text-zinc-200">40</span>
+          </div>
+          <input id="c-stars" type="range" min="0" max="140" step="10" value="40" class="w-full" />
+        </div>
+      </div>
+
+      <!-- Step 3: Save & Export -->
+      <div id="create-step-3" class="hidden bg-[#111114] border border-zinc-800/80 rounded-2xl p-4 flex flex-col gap-3">
+        <button id="btn-create-save" class="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-white flex items-center justify-center gap-2 transition cursor-pointer">
+          <i data-lucide="heart" class="w-4 h-4"></i>
+          <span>Save to My Collection</span>
+        </button>
+        <div class="grid grid-cols-3 gap-2">
+          <button data-cdl="android" class="c-dl-btn py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 flex flex-col items-center gap-1 transition cursor-pointer">
+            <i data-lucide="smartphone" class="w-4 h-4 text-zinc-400"></i>
+            <span>Android</span>
+          </button>
+          <button data-cdl="tablet" class="c-dl-btn py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 flex flex-col items-center gap-1 transition cursor-pointer">
+            <i data-lucide="tablet" class="w-4 h-4 text-zinc-400"></i>
+            <span>Tablet</span>
+          </button>
+          <button data-cdl="windows" class="c-dl-btn py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 flex flex-col items-center gap-1 transition cursor-pointer">
+            <i data-lucide="monitor" class="w-4 h-4 text-zinc-400"></i>
+            <span>Windows</span>
+          </button>
+        </div>
+        <button id="btn-create-dl-all" class="w-full py-3 rounded-xl bg-white hover:bg-zinc-200 text-black text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download All 3 Device Variants</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: SAVED COLLECTION                                             -->
+    <!-- =================================================================== -->
+    <section id="view-saved" class="hidden">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h1 class="text-base font-semibold tracking-tight">Saved Wallpapers</h1>
+          <p class="text-xs text-zinc-500">Tap any saved wallpaper to preview or download for all 3 devices</p>
+        </div>
+        <span id="saved-total-label" class="text-xs text-zinc-500">0 saved</span>
+      </div>
+      <div id="saved-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Consumer Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#09090b]/90 backdrop-blur-xl border-t border-zinc-900">
+    <div class="max-w-md mx-auto h-16 grid grid-cols-3 items-center px-2">
+      <button data-tab="explore" class="nav-tab flex flex-col items-center justify-center gap-1 text-white transition cursor-pointer">
+        <i data-lucide="compass" class="w-5 h-5"></i>
+        <span class="text-[11px] font-medium">Explore</span>
+      </button>
+      <button data-tab="create" class="nav-tab flex flex-col items-center justify-center gap-1 text-zinc-500 hover:text-zinc-300 transition cursor-pointer">
+        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+        <span class="text-[11px] font-medium">Create</span>
+      </button>
+      <button data-tab="saved" class="nav-tab flex flex-col items-center justify-center gap-1 text-zinc-500 hover:text-zinc-300 transition cursor-pointer relative">
+        <i data-lucide="heart" class="w-5 h-5"></i>
+        <span class="text-[11px] font-medium">Saved</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =================================================================== -->
+  <!-- FULL-SCREEN WALLPAPER VIEWER MODAL (CLEAN CONSUMER EXPERIENCE)      -->
+  <!-- =================================================================== -->
+  <div id="viewer-modal" class="hidden fixed inset-0 z-50 bg-black flex flex-col">
+    <!-- Top Floating Bar -->
+    <div class="relative z-20 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent">
+      <button id="btn-viewer-close" class="w-9 h-9 rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Clean Device Switcher Pill -->
+      <div class="flex items-center gap-1 bg-black/60 backdrop-blur-md p-1 rounded-full border border-white/15">
+        <button data-vdev="android" class="vdev-btn px-3 py-1 rounded-full text-xs font-medium bg-white text-black transition cursor-pointer">Phone</button>
+        <button data-vdev="tablet" class="vdev-btn px-3 py-1 rounded-full text-xs font-medium text-zinc-300 hover:text-white transition cursor-pointer">Tablet</button>
+        <button data-vdev="windows" class="vdev-btn px-3 py-1 rounded-full text-xs font-medium text-zinc-300 hover:text-white transition cursor-pointer">Windows</button>
+      </div>
+
+      <button id="btn-viewer-clock" class="w-9 h-9 rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer" title="Toggle Lockscreen Preview">
+        <i data-lucide="clock" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Center Preview Stage -->
+    <div class="flex-1 flex items-center justify-center p-4 overflow-hidden relative">
+      <div id="viewer-frame" class="relative rounded-[28px] overflow-hidden bg-black border border-white/15 shadow-2xl transition-all">
+        <canvas id="canvas-viewer" class="w-full h-full block"></canvas>
+        <!-- Optional subtle clock mockup -->
+        <div id="viewer-clock-overlay" class="hidden absolute top-8 inset-x-0 flex flex-col items-center pointer-events-none">
+          <span class="text-4xl font-extralight tracking-tight text-white/95 drop-shadow">14:16</span>
+          <span class="text-[11px] text-white/75 mt-1">Sunday, Dec 13</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Clean Action Dock -->
+    <div class="relative z-20 px-4 pb-6 pt-3 bg-gradient-to-t from-black via-black/90 to-transparent">
+      <div class="max-w-md mx-auto flex flex-col gap-3">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <h2 id="viewer-title" class="text-sm font-semibold text-white">Triangular Peaks</h2>
+            <p id="viewer-subtitle" class="text-[11px] text-zinc-400">Android • 1440 × 3200 QHD</p>
+          </div>
+          <button id="btn-viewer-tweak" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition cursor-pointer">
+            <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+            <span>Customize</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-viewer-fav" class="w-12 h-11 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center text-white transition shrink-0 cursor-pointer" title="Save">
+            <i data-lucide="heart" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-viewer-dl" class="flex-1 h-11 rounded-2xl bg-white hover:bg-zinc-200 text-black text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span id="viewer-dl-label">Download Phone PNG</span>
+          </button>
+          <button id="btn-viewer-dl-all" class="px-4 h-11 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition shrink-0 cursor-pointer">
+            <span>All 3</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide-up Customize Sheet (Hidden by default so viewer stays ultra-clean) -->
+    <div id="tweak-sheet" class="hidden fixed inset-x-0 bottom-0 z-30 bg-[#111114] border-t border-zinc-800 rounded-t-3xl p-5 shadow-2xl">
+      <div class="max-w-md mx-auto flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-white">Quick Customize</h3>
+          <button id="btn-tweak-close" class="p-1.5 rounded-full bg-zinc-800 text-zinc-300 hover:text-white cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="tweak-palettes" class="grid grid-cols-6 gap-2"></div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs text-zinc-300">True Black AMOLED</span>
+          <label class="cursor-pointer">
+            <input id="tweak-amoled" type="checkbox" class="sr-only peer" />
+            <div class="w-10 h-5 bg-zinc-800 rounded-full peer peer-checked:bg-white relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-zinc-400 peer-checked:after:bg-black peer-checked:after:translate-x-5 after:transition"></div>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-xs text-zinc-300">Export Quality</span>
+          <select id="tweak-quality" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-100 outline-none cursor-pointer">
+            <option value="standard">Standard HD</option>
+            <option value="high" selected>High QHD</option>
+            <option value="ultra">Ultra 4K</option>
+          </select>
+        </div>
+
+        <button id="btn-tweak-shuffle" class="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-100 flex items-center justify-center gap-1.5 cursor-pointer">
+          <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+          <span>New Minimal Variation</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 -translate-y-4 opacity-0 pointer-events-none transition-all duration-300 bg-white text-black text-xs font-semibold px-4 py-2 rounded-full shadow-2xl flex items-center gap-2 whitespace-nowrap">
+    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+    <span id="toast-msg">Saved</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // OTA CLOUD CATALOG CONFIG (Replace with your GitHub / jsDelivr URL in APK)
+    // =========================================================================
+    const REMOTE_CATALOG_URL = ''; // e.g. 'https://cdn.jsdelivr.net/gh/YOUR_USER/monowall-catalog@main/catalog/wallpapers.json'
+
+    const RESOLUTIONS = {
+      standard: {
+        android: { w: 1080, h: 2400, label: '1080 × 2400 HD' },
+        tablet:  { w: 1920, h: 1200, label: '1920 × 1200 HD' },
+        windows: { w: 1920, h: 1080, label: '1920 × 1080 HD' }
+      },
+      high: {
+        android: { w: 1440, h: 3200, label: '1440 × 3200 QHD' },
+        tablet:  { w: 2560, h: 1600, label: '2560 × 1600 QHD' },
+        windows: { w: 2560, h: 1440, label: '2560 × 1440 QHD' }
+      },
+      ultra: {
+        android: { w: 1440, h: 3200, label: '1440 × 3200 QHD' },
+        tablet:  { w: 3200, h: 2000, label: '3200 × 2000 4K' },
+        windows: { w: 3840, h: 2160, label: '3840 × 2160 4K' }
+      }
+    };
+
+    const PALETTES = [
+      { id: 'midnight',   name: 'Midnight Blue',  bg: '#060c18', primary: '#172542', accent: '#60a5fa' },
+      { id: 'amoled',     name: 'Pure AMOLED',    bg: '#000000', primary: '#141418', accent: '#e4e4e7' },
+      { id: 'obsidian',   name: 'Obsidian Cyan',  bg: '#000000', primary: '#0e1726', accent: '#22d3ee' },
+      { id: 'dusk',       name: 'Dusk Indigo',    bg: '#0b0a1a', primary: '#1e1b4b', accent: '#a78bfa' },
+      { id: 'pine',       name: 'Deep Pine',      bg: '#050f0d', primary: '#112a24', accent: '#34d399' },
+      { id: 'ember',      name: 'Muted Ember',    bg: '#0d090a', primary: '#26181c', accent: '#fb7185' },
+      { id: 'sandstone',  name: 'Warm Desert',    bg: '#120f0d', primary: '#29221d', accent: '#f59e0b' },
+      { id: 'nordic',     name: 'Nordic Slate',   bg: '#0f172a', primary: '#1e293b', accent: '#cbd5e1' },
+      { id: 'aurora',     name: 'Arctic Aurora',  bg: '#040a12', primary: '#0f2933', accent: '#2dd4bf' },
+      { id: 'synthwave',  name: 'Cyber Sunset',   bg: '#0c051c', primary: '#2e1065', accent: '#f43f5e' },
+      { id: 'sakura',     name: 'Sakura Twilight',bg: '#140c18', primary: '#331d3b', accent: '#f9a8d4' },
+      { id: 'terracotta', name: 'Desert Gold',    bg: '#1a110d', primary: '#45281c', accent: '#fbbf24' }
+    ];
+
+    // Base 24 Wallpapers (v1.0)
+    const BASE_CATALOG = [
+      { id: 'tri-peaks',         name: 'Triangular Peaks',   category: 'landscape', palette: 'midnight',   amoled: false, seed: 4021, drop: 1 },
+      { id: 'aurora-borealis',   name: 'Aurora Borealis',    category: 'scenery',   palette: 'aurora',     amoled: false, seed: 5112, drop: 1, isNew: true },
+      { id: 'amoled-eclipse',    name: 'AMOLED Eclipse',     category: 'amoled',    palette: 'amoled',     amoled: true,  seed: 1094, drop: 1 },
+      { id: 'alpine-glow',       name: 'Alpine Twilight',    category: 'landscape', palette: 'sakura',     amoled: false, seed: 6201, drop: 1, isNew: true },
+      { id: 'amoled-prism',      name: 'AMOLED Prism',       category: 'amoled',    palette: 'obsidian',   amoled: true,  seed: 3340, drop: 1, isNew: true },
+      { id: 'silk-mesh',         name: 'Silk Aurora Mesh',   category: 'aesthetic', palette: 'midnight',   amoled: false, seed: 7711, drop: 1, isNew: true },
+      { id: 'torii-mist',        name: 'Torii & Fuji Mist',  category: 'scenery',   palette: 'ember',      amoled: false, seed: 2819, drop: 1, isNew: true },
+      { id: 'cyber-horizon',     name: 'Cyber Horizon',      category: 'aesthetic', palette: 'synthwave',  amoled: false, seed: 8451, drop: 1 },
+      { id: 'amoled-wire-peaks', name: 'AMOLED Ridge Line',  category: 'amoled',    palette: 'obsidian',   amoled: true,  seed: 4021, drop: 1 },
+      { id: 'cosmic-nebula',     name: 'Cosmic Nebula',      category: 'aesthetic', palette: 'dusk',       amoled: false, seed: 9123, drop: 1 },
+      { id: 'ocean-twilight',    name: 'Ocean Moonbeam',     category: 'scenery',   palette: 'midnight',   amoled: false, seed: 4482, drop: 1 },
+      { id: 'starry-pines',      name: 'Starry Pine Ridge',  category: 'landscape', palette: 'pine',       amoled: false, seed: 5902, drop: 1 },
+      { id: 'amoled-ribbon',     name: 'AMOLED Fluid Wave',  category: 'amoled',    palette: 'synthwave',  amoled: true,  seed: 3399, drop: 1 },
+      { id: 'desert-arches',     name: 'Sunlit Arches',      category: 'aesthetic', palette: 'terracotta', amoled: false, seed: 2150, drop: 1 },
+      { id: 'glass-orbs',        name: 'Glassmorphic Orbs',  category: 'abstract',  palette: 'sakura',     amoled: false, seed: 7024, drop: 1 },
+      { id: 'lake-reflection',   name: 'Still Reflection',   category: 'scenery',   palette: 'midnight',   amoled: false, seed: 4021, drop: 1 },
+      { id: 'horizon-dunes',     name: 'Quiet Dunes',        category: 'landscape', palette: 'sandstone',  amoled: false, seed: 4021, drop: 1 },
+      { id: 'amoled-orbital',    name: 'AMOLED Orbital',     category: 'amoled',    palette: 'dusk',       amoled: true,  seed: 4021, drop: 1 },
+      { id: 'misty-valleys',     name: 'Mist & Moon',        category: 'scenery',   palette: 'pine',       amoled: false, seed: 4021, drop: 1 },
+      { id: 'bauhaus-balance',   name: 'Minimal Balance',    category: 'abstract',  palette: 'nordic',     amoled: false, seed: 4021, drop: 1 },
+      { id: 'amoled-monolith',   name: 'AMOLED Monolith',    category: 'amoled',    palette: 'ember',      amoled: true,  seed: 4021, drop: 1 },
+      { id: 'contour-topo',      name: 'Topo Contours',      category: 'abstract',  palette: 'midnight',   amoled: false, seed: 4021, drop: 1 },
+      { id: 'paper-waves',       name: 'Matte Bands',        category: 'abstract',  palette: 'dusk',       amoled: false, seed: 4021, drop: 1 },
+      { id: 'zen-horizon',       name: 'Solitary Moon',      category: 'scenery',   palette: 'ember',      amoled: false, seed: 4021, drop: 1 }
+    ];
+
+    // Simulated OTA Drop #2 (Demonstrates instant over-the-air wallpaper additions without APK update)
+    const OTA_DROP_2 = [
+      { id: 'tri-peaks',       uid: 'drop2-crimson-peaks',  name: 'Crimson Peaks',     category: 'landscape', palette: 'ember',      amoled: false, seed: 9812, drop: 2, isNew: true },
+      { id: 'amoled-eclipse',  uid: 'drop2-cyan-eclipse',   name: 'AMOLED Halo',       category: 'amoled',    palette: 'obsidian',   amoled: true,  seed: 7314, drop: 2, isNew: true },
+      { id: 'silk-mesh',       uid: 'drop2-velvet-silk',    name: 'Velvet Silk',       category: 'aesthetic', palette: 'sakura',     amoled: false, seed: 2944, drop: 2, isNew: true },
+      { id: 'aurora-borealis', uid: 'drop2-violet-aurora',  name: 'Violet Aurora',     category: 'scenery',   palette: 'dusk',       amoled: false, seed: 6188, drop: 2, isNew: true },
+      { id: 'amoled-ribbon',   uid: 'drop2-emerald-wave',   name: 'AMOLED Emerald',    category: 'amoled',    palette: 'pine',       amoled: true,  seed: 4419, drop: 2, isNew: true },
+      { id: 'desert-arches',   uid: 'drop2-midnight-arch',  name: 'Nocturne Arches',   category: 'aesthetic', palette: 'midnight',   amoled: false, seed: 8055, drop: 2, isNew: true }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const state = {
+      activeTab: 'explore',
+      category: 'all',
+      catalogVersion: '1.0',
+      otaDropped: false,
+      catalog: [...BASE_CATALOG],
+      quality: 'high',
+      favorites: [],
+      viewer: {
+        open: false,
+        device: 'android',
+        showClock: false,
+        item: null
+      },
+      creator: {
+        step: 1,
+        device: 'android',
+        palette: 'midnight',
+        bg: '#060c18',
+        primary: '#172542',
+        accent: '#60a5fa',
+        amoled: false,
+        seed: 5102,
+        bgType: 'gradient',
+        celestial: 'moon',
+        terrain: 'triangles',
+        overlay: 'none',
+        stars: 40,
+        text: ''
+      }
+    };
+
+    try {
+      const saved = localStorage.getItem('monowall_app_favs_v2');
+      if (saved) state.favorites = JSON.parse(saved);
+    } catch (e) {}
+
+    // =========================================================================
+    // MATH, COLOR & PROCEDURAL RENDER ENGINE
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function hexToRgb(hex) {
+      const num = parseInt((hex || '#000000').replace('#', ''), 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function mixHex(h1, h2, w) {
+      const c1 = hexToRgb(h1), c2 = hexToRgb(h2);
+      const t = Math.max(0, Math.min(1, w));
+      return `rgb(${Math.round(c1.r + (c2.r - c1.r) * t)},${Math.round(c1.g + (c2.g - c1.g) * t)},${Math.round(c1.b + (c2.b - c1.b) * t)})`;
+    }
+
+    function rgba(hex, a) {
+      const { r, g, b } = hexToRgb(hex);
+      return `rgba(${r},${g},${b},${a})`;
+    }
+
+    function getPalColors(item) {
+      if (item.bg && item.primary && item.accent) return item;
+      const p = PALETTES.find((x) => x.id === item.palette) || PALETTES[0];
+      return { bg: p.bg, primary: p.primary, accent: p.accent };
+    }
+
+    function drawStars(ctx, rng, w, h, minDim, accentHex, count, maxY) {
+      for (let i = 0; i < count; i++) {
+        const sx = rng() * w, sy = rng() * maxY;
+        const sr = Math.max(0.55, (0.45 + rng() * 1.2) * (minDim / 1000));
+        ctx.fillStyle = i % 6 === 0 ? rgba(accentHex, 0.25 + rng() * 0.5) : `rgba(255,255,255,${0.15 + rng() * 0.55})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawPineTree(ctx, x, baseY, treeH, treeW, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, baseY - treeH);
+      ctx.lineTo(x - treeW * 0.35, baseY - treeH * 0.62);
+      ctx.lineTo(x - treeW * 0.16, baseY - treeH * 0.62);
+      ctx.lineTo(x - treeW * 0.45, baseY - treeH * 0.3);
+      ctx.lineTo(x - treeW * 0.22, baseY - treeH * 0.3);
+      ctx.lineTo(x - treeW * 0.55, baseY);
+      ctx.lineTo(x + treeW * 0.55, baseY);
+      ctx.lineTo(x + treeW * 0.22, baseY - treeH * 0.3);
+      ctx.lineTo(x + treeW * 0.45, baseY - treeH * 0.3);
+      ctx.lineTo(x + treeW * 0.16, baseY - treeH * 0.62);
+      ctx.lineTo(x + treeW * 0.35, baseY - treeH * 0.62);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawAlpineRidges(ctx, rng, w, h, minDim, bgHex, primaryHex, accentHex, layers) {
+      for (let l = 0; l < layers; l++) {
+        const frac = l / Math.max(1, layers - 1);
+        const baseY = h * (0.48 + frac * 0.34);
+        const amp = minDim * (0.14 - frac * 0.05);
+        const segs = 14 + l * 4;
+        const pts = [];
+        for (let s = 0; s <= segs; s++) {
+          pts.push({ x: (s / segs) * w, y: baseY + (rng() - 0.5) * amp });
+        }
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        pts.forEach((p) => ctx.lineTo(p.x, p.y));
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, baseY - amp, 0, h);
+        grad.addColorStop(0, mixHex(primaryHex, accentHex, (1 - frac) * 0.32));
+        grad.addColorStop(0.55, mixHex(primaryHex, bgHex, frac * 0.45));
+        grad.addColorStop(1, bgHex);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.strokeStyle = rgba(accentHex, 0.45 - frac * 0.25);
+        ctx.lineWidth = Math.max(1, minDim * 0.0016);
+        ctx.stroke();
+      }
+    }
+
+    function drawAurora(ctx, rng, w, h, minDim, accentHex, primaryHex, count) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      for (let i = 0; i < count; i++) {
+        const yCenter = h * (0.2 + i * 0.1 + (rng() - 0.5) * 0.04);
+        const ribbonH = h * (0.17 + rng() * 0.12);
+        const phase = rng() * Math.PI * 2;
+        const steps = 42;
+        for (let s = 0; s < steps; s++) {
+          const t = s / steps;
+          const x = t * w;
+          const wy = yCenter + Math.sin(t * Math.PI * 2.4 + phase) * minDim * 0.06;
+          const g = ctx.createLinearGradient(x, wy - ribbonH, x, wy + ribbonH * 0.3);
+          g.addColorStop(0, rgba(accentHex, 0));
+          g.addColorStop(0.55, rgba(accentHex, 0.22 + (i % 2) * 0.1));
+          g.addColorStop(0.85, rgba(primaryHex, 0.22));
+          g.addColorStop(1, rgba(accentHex, 0));
+          ctx.fillStyle = g;
+          ctx.fillRect(x, wy - ribbonH, (w / steps) * 1.5, ribbonH * 1.3);
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawSilkMesh(ctx, rng, w, h, minDim, bgHex, primaryHex, accentHex, blobs) {
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < blobs; i++) {
+        const bx = w * (0.12 + rng() * 0.76);
+        const by = h * (0.12 + rng() * 0.76);
+        const br = Math.max(w, h) * (0.38 + rng() * 0.34);
+        const g = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+        g.addColorStop(0, rgba(i % 2 === 0 ? accentHex : primaryHex, 0.45));
+        g.addColorStop(0.55, rgba(primaryHex, 0.18));
+        g.addColorStop(1, rgba(bgHex, 0));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      for (let f = 0; f < 3; f++) {
+        const y0 = h * (0.22 + f * 0.25);
+        const grad = ctx.createLinearGradient(0, y0 - minDim * 0.2, w, y0 + minDim * 0.2);
+        grad.addColorStop(0, rgba(accentHex, 0));
+        grad.addColorStop(0.5, rgba(accentHex, 0.15));
+        grad.addColorStop(1, rgba(accentHex, 0));
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, y0);
+        ctx.bezierCurveTo(w * 0.35, y0 - minDim * 0.22, w * 0.65, y0 + minDim * 0.22, w, y0 - minDim * 0.05);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function renderWallpaper(canvas, width, height, item) {
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      const rng = mulberry32(item.seed || 4021);
+      const isPortrait = height > width;
+      const minDim = Math.min(width, height);
+      const pal = getPalColors(item);
+      const bgHex = item.amoled ? '#000000' : pal.bg;
+      const primaryHex = pal.primary;
+      const accentHex = pal.accent;
+
+      // Custom Builder Mode
+      if (item.isCustom) {
+        if (item.bgType === 'mesh' && !item.amoled) {
+          drawSilkMesh(ctx, rng, width, height, minDim, bgHex, primaryHex, accentHex, 6);
+        } else if (item.bgType === 'radial' && !item.amoled) {
+          ctx.fillStyle = bgHex;
+          ctx.fillRect(0, 0, width, height);
+          const rg = ctx.createRadialGradient(width * 0.5, height * 0.35, 0, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
+          rg.addColorStop(0, mixHex(primaryHex, accentHex, 0.36));
+          rg.addColorStop(0.6, primaryHex);
+          rg.addColorStop(1, bgHex);
+          ctx.fillStyle = rg;
+          ctx.fillRect(0, 0, width, height);
+        } else if (item.bgType === 'gradient' && !item.amoled) {
+          const g = ctx.createLinearGradient(0, 0, 0, height);
+          g.addColorStop(0, bgHex);
+          g.addColorStop(1, mixHex(bgHex, primaryHex, 0.65));
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, width, height);
+        } else {
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        if (item.stars > 0) drawStars(ctx, rng, width, height, minDim, accentHex, item.stars, height * 0.7);
+
+        const fx = width * 0.5, fy = height * (isPortrait ? 0.32 : 0.3), fr = minDim * 0.11;
+        if (item.celestial === 'aurora') {
+          drawAurora(ctx, rng, width, height, minDim, accentHex, primaryHex, 3);
+        } else if (item.celestial === 'moon') {
+          const halo = ctx.createRadialGradient(fx, fy, fr * 0.3, fx, fy, fr * 3.2);
+          halo.addColorStop(0, rgba(accentHex, 0.32));
+          halo.addColorStop(1, rgba(accentHex, 0));
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(fx, fy, fr * 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = accentHex;
+          ctx.beginPath(); ctx.arc(fx, fy, fr, 0, Math.PI * 2); ctx.fill();
+        } else if (item.celestial === 'crescent') {
+          ctx.fillStyle = accentHex;
+          ctx.beginPath(); ctx.arc(fx, fy, fr, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = bgHex;
+          ctx.beginPath(); ctx.arc(fx + fr * 0.38, fy - fr * 0.14, fr * 0.92, 0, Math.PI * 2); ctx.fill();
+        } else if (item.celestial === 'eclipse') {
+          const halo = ctx.createRadialGradient(fx, fy, fr * 0.85, fx, fy, fr * 2.3);
+          halo.addColorStop(0, rgba(accentHex, 0.42));
+          halo.addColorStop(1, rgba(accentHex, 0));
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(fx, fy, fr * 2.3, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = accentHex;
+          ctx.beginPath(); ctx.arc(fx, fy, fr, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = bgHex;
+          ctx.beginPath(); ctx.arc(fx + fr * 0.05, fy - fr * 0.04, fr * 0.96, 0, Math.PI * 2); ctx.fill();
+        } else if (item.celestial === 'sliced') {
+          ctx.save();
+          ctx.beginPath(); ctx.arc(fx, fy, fr * 1.2, 0, Math.PI * 2); ctx.clip();
+          const sg = ctx.createLinearGradient(fx, fy - fr * 1.2, fx, fy + fr * 1.2);
+          sg.addColorStop(0, '#fde047'); sg.addColorStop(0.55, accentHex); sg.addColorStop(1, primaryHex);
+          ctx.fillStyle = sg; ctx.fillRect(fx - fr * 1.2, fy - fr * 1.2, fr * 2.4, fr * 2.4);
+          ctx.fillStyle = bgHex;
+          for (let i = 0; i < 6; i++) ctx.fillRect(fx - fr * 1.2, fy + fr * (0.05 + i * 0.18), fr * 2.4, fr * (0.03 + i * 0.015));
+          ctx.restore();
+        }
+
+        if (item.overlay === 'orbits') {
+          for (let i = 1; i <= 4; i++) {
+            ctx.strokeStyle = rgba(accentHex, 0.2);
+            ctx.lineWidth = Math.max(1, minDim * 0.0015);
+            ctx.beginPath(); ctx.arc(fx, fy, minDim * (0.1 + i * 0.09), 0, Math.PI * 2); ctx.stroke();
+          }
+        } else if (item.overlay === 'contours') {
+          for (let i = 1; i <= 7; i++) {
+            const baseR = minDim * 0.075 * i;
+            ctx.beginPath();
+            for (let s = 0; s <= 90; s++) {
+              const a = (s / 90) * Math.PI * 2;
+              const r = baseR + Math.sin(a * 3 + item.seed) * baseR * 0.1;
+              const x = width * 0.5 + Math.cos(a) * r, y = height * 0.5 + Math.sin(a) * r;
+              s === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = rgba(accentHex, 0.18);
+            ctx.lineWidth = Math.max(1, minDim * 0.0014);
+            ctx.stroke();
+          }
+        } else if (item.overlay === 'orbs') {
+          for (let i = 0; i < 4; i++) {
+            const ox = width * (0.2 + rng() * 0.6), oy = height * (0.2 + rng() * 0.55), or = minDim * (0.06 + rng() * 0.1);
+            const og = ctx.createRadialGradient(ox - or * 0.3, oy - or * 0.3, or * 0.1, ox, oy, or);
+            og.addColorStop(0, 'rgba(255,255,255,0.28)'); og.addColorStop(0.5, rgba(accentHex, 0.18)); og.addColorStop(1, rgba(primaryHex, 0.05));
+            ctx.fillStyle = og; ctx.beginPath(); ctx.arc(ox, oy, or, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (item.overlay === 'frame') {
+          const pad = minDim * 0.06;
+          ctx.strokeStyle = rgba(accentHex, 0.35);
+          ctx.lineWidth = Math.max(1.2, minDim * 0.0018);
+          ctx.strokeRect(pad, pad, width - pad * 2, height - pad * 2);
+        }
+
+        if (item.terrain === 'triangles') {
+          const baseY = height * (isPortrait ? 0.8 : 0.85);
+          for (let i = 0; i < 4; i++) {
+            const cx = width * (0.16 + i * 0.23 + (rng() - 0.5) * 0.08);
+            const mh = minDim * (0.22 + rng() * 0.24);
+            const hw = mh * 0.78;
+            ctx.fillStyle = mixHex(primaryHex, accentHex, 0.22 - i * 0.03);
+            ctx.beginPath(); ctx.moveTo(cx, baseY - mh); ctx.lineTo(cx - hw, height); ctx.lineTo(cx, height); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = mixHex(primaryHex, bgHex, i * 0.12);
+            ctx.beginPath(); ctx.moveTo(cx, baseY - mh); ctx.lineTo(cx + hw, height); ctx.lineTo(cx, height); ctx.closePath(); ctx.fill();
+          }
+        } else if (item.terrain === 'alpine') {
+          drawAlpineRidges(ctx, rng, width, height, minDim, bgHex, primaryHex, accentHex, 4);
+        } else if (item.terrain === 'dunes') {
+          for (let i = 0; i < 4; i++) {
+            const yBase = height * (0.55 + i * 0.09);
+            const phase = rng() * Math.PI * 2;
+            ctx.beginPath(); ctx.moveTo(0, height);
+            for (let x = 0; x <= width; x += Math.max(4, Math.floor(width / 120))) {
+              ctx.lineTo(x, yBase + Math.sin((x / width) * Math.PI * 1.5 + phase) * minDim * 0.06);
+            }
+            ctx.lineTo(width, height); ctx.closePath();
+            ctx.fillStyle = mixHex(primaryHex, bgHex, (3 - i) * 0.16);
+            ctx.fill();
+          }
+        } else if (item.terrain === 'ocean') {
+          const hor = height * 0.65;
+          const wg = ctx.createLinearGradient(0, hor, 0, height);
+          wg.addColorStop(0, mixHex(primaryHex, accentHex, 0.18)); wg.addColorStop(1, bgHex);
+          ctx.fillStyle = wg; ctx.fillRect(0, hor, width, height - hor);
+          for (let r = 0; r < 24; r++) {
+            const f = r / 24, rw = minDim * (0.05 + f * 0.26);
+            ctx.fillStyle = rgba(accentHex, (1 - f) * 0.32);
+            ctx.fillRect(fx - rw / 2, hor + f * (height - hor), rw, Math.max(1.2, height * 0.0035));
+          }
+        } else if (item.terrain === 'pines') {
+          const ry = height * 0.78;
+          ctx.fillStyle = mixHex(bgHex, primaryHex, 0.3);
+          ctx.fillRect(0, ry, width, height - ry);
+          const cnt = Math.floor(width / (minDim * 0.032));
+          for (let t = 0; t < cnt; t++) {
+            const tx = (t / cnt) * width + (rng() - 0.5) * 10;
+            const th = minDim * (0.06 + rng() * 0.11);
+            drawPineTree(ctx, tx, ry + minDim * 0.02, th, th * 0.42, mixHex(bgHex, primaryHex, 0.22));
+          }
+        } else if (item.terrain === 'grid') {
+          const hor = height * 0.64;
+          ctx.fillStyle = mixHex(bgHex, primaryHex, 0.35);
+          ctx.fillRect(0, hor, width, height - hor);
+          ctx.strokeStyle = rgba(accentHex, 0.45);
+          ctx.lineWidth = Math.max(1, minDim * 0.0014);
+          for (let i = -8; i <= 8; i++) {
+            ctx.beginPath(); ctx.moveTo(width * 0.5 + i * width * 0.04, hor); ctx.lineTo(width * 0.5 + i * width * 0.26, height); ctx.stroke();
+          }
+          for (let j = 0; j < 10; j++) {
+            const y = hor + Math.pow(j / 10, 1.8) * (height - hor);
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+          }
+        }
+
+        if (item.text && item.text.trim()) {
+          const fs = Math.round(minDim * (isPortrait ? 0.055 : 0.045));
+          ctx.save();
+          ctx.font = `300 ${fs}px Inter, sans-serif`;
+          ctx.fillStyle = 'rgba(255,255,255,0.9)';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(item.text.trim().toUpperCase(), width * 0.5, height * 0.52);
+          ctx.restore();
+        }
+        return;
+      }
+
+      // Preset Mode Base Fill
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, width, height);
+      if (!item.amoled) {
+        const sky = ctx.createLinearGradient(0, 0, 0, height);
+        sky.addColorStop(0, bgHex);
+        sky.addColorStop(1, mixHex(bgHex, primaryHex, 0.48));
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      const id = item.id;
+      if (id === 'tri-peaks') {
+        drawStars(ctx, rng, width, height, minDim, accentHex, 28, height * 0.55);
+        const mx = width * (0.28 + rng() * 0.44), my = height * (isPortrait ? 0.30 : 0.24), mr = minDim * 0.065;
+        const mg = ctx.createRadialGradient(mx, my, mr * 0.2, mx, my, mr * 3.5);
+        mg.addColorStop(0, rgba(accentHex, 0.25)); mg.addColorStop(1, rgba(accentHex, 0));
+        ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = rgba(accentHex, 0.92); ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+        const baseY = height * (isPortrait ? 0.78 : 0.84);
+        const peaks = [];
+        for (let i = 0; i < 4; i++) {
+          const cx = width * Math.min(0.88, Math.max(0.12, (i + 0.5) / 4 + (rng() - 0.5) * 0.14));
+          const mh = minDim * (0.24 + rng() * 0.24);
+          peaks.push({ cx, mh, hw: mh * (0.68 + rng() * 0.3) });
+        }
+        peaks.sort((a, b) => b.mh - a.mh);
+        peaks.forEach((p, idx) => {
+          ctx.fillStyle = mixHex(primaryHex, accentHex, 0.24 - idx * 0.03);
+          ctx.beginPath(); ctx.moveTo(p.cx, baseY - p.mh); ctx.lineTo(p.cx - p.hw, height); ctx.lineTo(p.cx, height); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = mixHex(primaryHex, bgHex, idx * 0.12);
+          ctx.beginPath(); ctx.moveTo(p.cx, baseY - p.mh); ctx.lineTo(p.cx + p.hw, height); ctx.lineTo(p.cx, height); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = rgba(accentHex, 0.26); ctx.lineWidth = Math.max(1, minDim * 0.0014);
+          ctx.beginPath(); ctx.moveTo(p.cx - p.hw, height); ctx.lineTo(p.cx, baseY - p.mh); ctx.lineTo(p.cx + p.hw, height); ctx.stroke();
+        });
+      } else if (id === 'amoled-wire-peaks') {
+        const baseY = height * (isPortrait ? 0.72 : 0.78), lw = Math.max(1.2, minDim * 0.0022);
+        ctx.strokeStyle = rgba(accentHex, 0.2); ctx.lineWidth = lw * 0.7;
+        ctx.beginPath(); ctx.moveTo(width * 0.08, baseY); ctx.lineTo(width * 0.92, baseY); ctx.stroke();
+        for (let i = 0; i < 4; i++) {
+          const cx = width * (0.2 + (i / 3) * 0.6 + (rng() - 0.5) * 0.08);
+          const mh = minDim * (0.2 + rng() * 0.22), hw = mh * 0.78;
+          ctx.fillStyle = rgba(primaryHex, 0.4);
+          ctx.beginPath(); ctx.moveTo(cx, baseY - mh); ctx.lineTo(cx - hw, baseY); ctx.lineTo(cx + hw, baseY); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = i === 1 ? rgba(accentHex, 0.95) : rgba(accentHex, 0.45); ctx.lineWidth = lw;
+          ctx.beginPath(); ctx.moveTo(cx - hw, baseY); ctx.lineTo(cx, baseY - mh); ctx.lineTo(cx + hw, baseY); ctx.stroke();
+        }
+      } else if (id === 'amoled-eclipse') {
+        const cx = width * 0.5, cy = height * 0.5, r = minDim * 0.23;
+        const halo = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 2.2);
+        halo.addColorStop(0, rgba(accentHex, 0.38)); halo.addColorStop(0.35, rgba(accentHex, 0.08)); halo.addColorStop(1, rgba(accentHex, 0));
+        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, r * 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = accentHex; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = bgHex; ctx.beginPath(); ctx.arc(cx + r * 0.06, cy - r * 0.05, r * 0.985, 0, Math.PI * 2); ctx.fill();
+      } else if (id === 'horizon-dunes') {
+        const sx = width * 0.5, sy = height * 0.34, sr = minDim * 0.085;
+        ctx.fillStyle = rgba(accentHex, 0.9); ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < 4; i++) {
+          const yBase = height * (0.52 + i * 0.09), phase = rng() * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(0, height);
+          for (let x = 0; x <= width; x += Math.max(4, Math.floor(width / 120))) {
+            ctx.lineTo(x, yBase + Math.sin((x / width) * Math.PI * 1.5 + phase) * minDim * 0.06);
+          }
+          ctx.lineTo(width, height); ctx.closePath();
+          ctx.fillStyle = mixHex(primaryHex, bgHex, (3 - i) * 0.16); ctx.fill();
+          ctx.strokeStyle = rgba(accentHex, 0.2); ctx.lineWidth = Math.max(1, minDim * 0.0012); ctx.stroke();
+        }
+      } else if (id === 'lake-reflection') {
+        const hor = height * 0.57;
+        drawStars(ctx, rng, width, height, minDim, accentHex, 20, hor * 0.85);
+        const peaks = [0, 1, 2].map((i) => ({ cx: width * (0.24 + i * 0.26), mh: minDim * (0.16 + rng() * 0.14) }));
+        peaks.forEach((p, idx) => {
+          ctx.fillStyle = mixHex(primaryHex, accentHex, 0.18 - idx * 0.04);
+          ctx.beginPath(); ctx.moveTo(p.cx, hor - p.mh); ctx.lineTo(p.cx - p.mh * 0.9, hor); ctx.lineTo(p.cx + p.mh * 0.9, hor); ctx.closePath(); ctx.fill();
+        });
+        const wg = ctx.createLinearGradient(0, hor, 0, height);
+        wg.addColorStop(0, mixHex(bgHex, primaryHex, 0.55)); wg.addColorStop(1, bgHex);
+        ctx.fillStyle = wg; ctx.fillRect(0, hor, width, height - hor);
+        peaks.forEach((p) => {
+          ctx.fillStyle = rgba(accentHex, 0.12);
+          ctx.beginPath(); ctx.moveTo(p.cx, hor + p.mh * 0.8); ctx.lineTo(p.cx - p.mh * 0.9, hor); ctx.lineTo(p.cx + p.mh * 0.9, hor); ctx.closePath(); ctx.fill();
+        });
+        ctx.strokeStyle = rgba(accentHex, 0.35); ctx.lineWidth = Math.max(1, minDim * 0.0014);
+        ctx.beginPath(); ctx.moveTo(0, hor); ctx.lineTo(width, hor); ctx.stroke();
+      } else if (id === 'amoled-orbital') {
+        const cx = width * 0.5, cy = height * 0.5, lw = Math.max(1, minDim * 0.0016);
+        for (let i = 1; i <= 4; i++) {
+          const r = minDim * (0.09 + i * 0.09);
+          ctx.strokeStyle = rgba(accentHex, i === 4 ? 0.35 : 0.15); ctx.lineWidth = lw;
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+          const a = rng() * Math.PI * 2;
+          ctx.fillStyle = i === 4 ? accentHex : rgba(accentHex, 0.65);
+          ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, Math.max(2, minDim * 0.01), 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = primaryHex; ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.045, 0, Math.PI * 2); ctx.fill();
+      } else if (id === 'misty-valleys') {
+        const mx = width * 0.32, my = height * 0.25, mr = minDim * 0.038;
+        ctx.fillStyle = rgba(accentHex, 0.88); ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = bgHex; ctx.beginPath(); ctx.arc(mx + mr * 0.42, my - mr * 0.14, mr * 0.9, 0, Math.PI * 2); ctx.fill();
+        drawAlpineRidges(ctx, rng, width, height, minDim, bgHex, primaryHex, accentHex, 4);
+      } else if (id === 'bauhaus-balance') {
+        const cx = width * 0.5, cy = height * 0.5, u = minDim * 0.24;
+        ctx.fillStyle = primaryHex; ctx.beginPath(); ctx.arc(cx - u * 0.25, cy, u, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = rgba(accentHex, 0.88); ctx.beginPath(); ctx.arc(cx + u * 0.45, cy + u * 0.15, u * 0.52, -Math.PI * 0.5, Math.PI * 0.5); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = rgba(accentHex, 0.35); ctx.lineWidth = Math.max(1.2, minDim * 0.0018);
+        ctx.beginPath(); ctx.moveTo(cx - u * 1.4, cy); ctx.lineTo(cx + u * 1.4, cy); ctx.stroke();
+      } else if (id === 'amoled-monolith') {
+        const cx = width * 0.5, bh = height * 0.48, bw = Math.max(4, minDim * 0.018), ty = (height - bh) / 2;
+        const glow = ctx.createRadialGradient(cx, height * 0.5, bw, cx, height * 0.5, minDim * 0.35);
+        glow.addColorStop(0, rgba(accentHex, 0.25)); glow.addColorStop(1, rgba(accentHex, 0));
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, width, height);
+        const bg = ctx.createLinearGradient(0, ty, 0, ty + bh);
+        bg.addColorStop(0, rgba(accentHex, 0.15)); bg.addColorStop(0.5, accentHex); bg.addColorStop(1, rgba(accentHex, 0.15));
+        ctx.fillStyle = bg; ctx.fillRect(cx - bw / 2, ty, bw, bh);
+      } else if (id === 'contour-topo') {
+        const cx = width * 0.5, cy = height * 0.5, ph = rng() * Math.PI * 2;
+        for (let i = 1; i <= 10; i++) {
+          const baseR = minDim * 0.065 * i;
+          ctx.beginPath();
+          for (let s = 0; s <= 100; s++) {
+            const a = (s / 100) * Math.PI * 2;
+            const r = baseR + Math.sin(a * 3 + ph) * baseR * 0.12 + Math.cos(a * 2 - ph) * baseR * 0.08;
+            const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+            s === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = rgba(accentHex, 0.14 + (1 - i / 10) * 0.25);
+          ctx.lineWidth = Math.max(1, minDim * 0.0015); ctx.stroke();
+        }
+      } else if (id === 'paper-waves') {
+        for (let i = 0; i < 5; i++) {
+          const f = i / 5, ys = height * (0.25 + f * 0.6), cv = minDim * 0.12 * (i % 2 === 0 ? 1 : -1);
+          ctx.beginPath(); ctx.moveTo(0, height); ctx.lineTo(0, ys);
+          ctx.bezierCurveTo(width * 0.33, ys + cv, width * 0.66, ys - cv, width, ys + cv * 0.3);
+          ctx.lineTo(width, height); ctx.closePath();
+          ctx.fillStyle = mixHex(bgHex, primaryHex, 0.25 + f * 0.7); ctx.fill();
+        }
+      } else if (id === 'zen-horizon') {
+        const hor = height * 0.66, sr = minDim * 0.11, sy = hor - sr * 1.45;
+        const g = ctx.createRadialGradient(width * 0.5, sy, sr * 0.3, width * 0.5, sy, sr * 3);
+        g.addColorStop(0, rgba(accentHex, 0.24)); g.addColorStop(1, rgba(accentHex, 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(width * 0.5, sy, sr * 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = accentHex; ctx.beginPath(); ctx.arc(width * 0.5, sy, sr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = mixHex(bgHex, primaryHex, 0.5); ctx.fillRect(0, hor, width, height - hor);
+        ctx.strokeStyle = rgba(accentHex, 0.45); ctx.lineWidth = Math.max(1, minDim * 0.0015);
+        ctx.beginPath(); ctx.moveTo(width * 0.12, hor); ctx.lineTo(width * 0.88, hor); ctx.stroke();
+      } else if (id === 'alpine-glow') {
+        if (!item.amoled) {
+          const g = ctx.createLinearGradient(0, 0, 0, height * 0.72);
+          g.addColorStop(0, bgHex); g.addColorStop(0.55, mixHex(bgHex, primaryHex, 0.8)); g.addColorStop(1, mixHex(primaryHex, accentHex, 0.42));
+          ctx.fillStyle = g; ctx.fillRect(0, 0, width, height);
+        }
+        drawStars(ctx, rng, width, height, minDim, accentHex, 55, height * 0.45);
+        const glow = ctx.createRadialGradient(width * 0.5, height * 0.52, 0, width * 0.5, height * 0.52, Math.max(width, height) * 0.55);
+        glow.addColorStop(0, rgba(accentHex, 0.35)); glow.addColorStop(1, rgba(accentHex, 0));
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, width, height);
+        drawAlpineRidges(ctx, rng, width, height, minDim, bgHex, primaryHex, accentHex, 5);
+      } else if (id === 'aurora-borealis') {
+        drawStars(ctx, rng, width, height, minDim, accentHex, 80, height * 0.65);
+        drawAurora(ctx, rng, width, height, minDim, accentHex, primaryHex, 3);
+        drawAlpineRidges(ctx, rng, width, height, minDim, bgHex, mixHex(bgHex, primaryHex, 0.5), accentHex, 2);
+        const baseY = height * 0.88;
+        ctx.fillStyle = bgHex; ctx.fillRect(0, baseY, width, height - baseY);
+        const cnt = Math.floor(width / (minDim * 0.038));
+        for (let t = 0; t < cnt; t++) {
+          const tx = (t / cnt) * width + (rng() - 0.5) * 12, th = minDim * (0.05 + rng() * 0.09);
+          drawPineTree(ctx, tx, baseY + minDim * 0.02, th, th * 0.42, bgHex);
+        }
+      } else if (id === 'cyber-horizon') {
+        const hor = height * 0.63;
+        drawStars(ctx, rng, width, height, minDim, accentHex, 45, hor * 0.9);
+        const sx = width * 0.5, sr = minDim * 0.2, sy = hor - sr * 0.35;
+        ctx.save(); ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.clip();
+        const sg = ctx.createLinearGradient(sx, sy - sr, sx, sy + sr);
+        sg.addColorStop(0, '#fde047'); sg.addColorStop(0.55, accentHex); sg.addColorStop(1, primaryHex);
+        ctx.fillStyle = sg; ctx.fillRect(sx - sr, sy - sr, sr * 2, sr * 2);
+        ctx.fillStyle = bgHex;
+        for (let i = 0; i < 6; i++) ctx.fillRect(sx - sr, sy + sr * (0.02 + i * 0.15), sr * 2, sr * (0.02 + i * 0.015));
+        ctx.restore();
+        const fg = ctx.createLinearGradient(0, hor, 0, height);
+        fg.addColorStop(0, mixHex(primaryHex, bgHex, 0.4)); fg.addColorStop(1, bgHex);
+        ctx.fillStyle = fg; ctx.fillRect(0, hor, width, height - hor);
+        ctx.strokeStyle = rgba(accentHex, 0.5); ctx.lineWidth = Math.max(1, minDim * 0.0014);
+        for (let i = -9; i <= 9; i++) {
+          ctx.beginPath(); ctx.moveTo(width * 0.5 + i * width * 0.035, hor); ctx.lineTo(width * 0.5 + i * width * 0.28, height); ctx.stroke();
+        }
+        for (let j = 0; j <= 12; j++) {
+          const y = hor + Math.pow(j / 12, 1.9) * (height - hor);
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+        }
+      } else if (id === 'cosmic-nebula') {
+        ctx.save(); ctx.globalCompositeOperation = 'screen';
+        for (let i = 0; i < 8; i++) {
+          const cx = width * (0.15 + rng() * 0.7), cy = height * (0.15 + rng() * 0.7), r = minDim * (0.3 + rng() * 0.32);
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+          g.addColorStop(0, rgba(i % 2 === 0 ? accentHex : primaryHex, 0.3)); g.addColorStop(1, rgba(bgHex, 0));
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+        drawStars(ctx, rng, width, height, minDim, accentHex, 110, height);
+      } else if (id === 'silk-mesh') {
+        drawSilkMesh(ctx, rng, width, height, minDim, bgHex, primaryHex, accentHex, 6);
+      } else if (id === 'ocean-twilight') {
+        const hor = height * 0.6;
+        drawStars(ctx, rng, width, height, minDim, accentHex, 40, hor * 0.78);
+        const mx = width * 0.5, my = hor - minDim * 0.18, mr = minDim * 0.06;
+        const halo = ctx.createRadialGradient(mx, my, mr * 0.3, mx, my, mr * 4);
+        halo.addColorStop(0, rgba(accentHex, 0.35)); halo.addColorStop(1, rgba(accentHex, 0));
+        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(mx, my, mr * 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+        const wg = ctx.createLinearGradient(0, hor, 0, height);
+        wg.addColorStop(0, mixHex(primaryHex, accentHex, 0.22)); wg.addColorStop(1, bgHex);
+        ctx.fillStyle = wg; ctx.fillRect(0, hor, width, height - hor);
+        for (let r = 0; r < 34; r++) {
+          const f = r / 34, rw = minDim * (0.04 + f * 0.26) * (0.5 + rng() * 0.7);
+          ctx.fillStyle = rgba(accentHex, (1 - f * 0.75) * 0.42);
+          ctx.fillRect(mx - rw / 2 + (rng() - 0.5) * rw * 0.3, hor + Math.pow(f, 1.25) * (height - hor), rw, Math.max(1.2, height * 0.0035));
+        }
+      } else if (id === 'amoled-prism') {
+        const cx = width * 0.5, cy = height * 0.5, sz = minDim * 0.22;
+        ctx.save(); ctx.globalCompositeOperation = 'screen';
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = Math.max(2, minDim * 0.004);
+        ctx.beginPath(); ctx.moveTo(0, cy + sz * 0.45); ctx.lineTo(cx - sz * 0.25, cy - sz * 0.05); ctx.stroke();
+        [accentHex, '#38bdf8', '#a78bfa', '#f472b6'].forEach((col, i) => {
+          const sp = (i - 1.5) * 0.16;
+          const g = ctx.createLinearGradient(cx, cy, width, cy + height * sp);
+          g.addColorStop(0, rgba(col, 0.85)); g.addColorStop(1, rgba(col, 0.05));
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.moveTo(cx + sz * 0.18, cy - sz * 0.06 + i * 2); ctx.lineTo(width, cy + height * (sp - 0.03)); ctx.lineTo(width, cy + height * (sp + 0.05)); ctx.closePath(); ctx.fill();
+        });
+        ctx.restore();
+        ctx.fillStyle = rgba(primaryHex, 0.55);
+        ctx.beginPath(); ctx.moveTo(cx, cy - sz); ctx.lineTo(cx - sz * 0.95, cy + sz * 0.72); ctx.lineTo(cx + sz * 0.95, cy + sz * 0.72); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = Math.max(1.5, minDim * 0.0024); ctx.stroke();
+      } else if (id === 'amoled-ribbon') {
+        const ph = rng() * Math.PI * 2, amp = minDim * 0.18;
+        ctx.save(); ctx.globalCompositeOperation = 'screen';
+        for (let i = 0; i < 28; i++) {
+          const f = i / 28, yOff = (f - 0.5) * minDim * 0.34;
+          ctx.beginPath();
+          for (let x = 0; x <= width; x += Math.max(4, Math.floor(width / 100))) {
+            const nx = x / width;
+            const y = height * 0.5 + yOff + Math.sin(nx * Math.PI * 2.2 + ph + f * 1.4) * amp;
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          const g = ctx.createLinearGradient(0, 0, width, 0);
+          g.addColorStop(0, rgba(primaryHex, 0.05)); g.addColorStop(0.5, rgba(accentHex, 0.16 + Math.sin(f * Math.PI) * 0.55)); g.addColorStop(1, rgba(primaryHex, 0.05));
+          ctx.strokeStyle = g; ctx.lineWidth = Math.max(1, minDim * 0.002); ctx.stroke();
+        }
+        ctx.restore();
+      } else if (id === 'torii-mist') {
+        const hor = height * 0.66, sx = width * 0.5, sr = minDim * 0.18, sy = hor - sr * 0.72;
+        ctx.fillStyle = rgba(accentHex, 0.9); ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+        const fw = minDim * 0.75, fh = minDim * 0.24;
+        ctx.fillStyle = mixHex(primaryHex, bgHex, 0.45);
+        ctx.beginPath(); ctx.moveTo(sx - fw * 0.5, hor); ctx.quadraticCurveTo(sx - fw * 0.18, hor - fh * 0.45, sx - fw * 0.06, hor - fh); ctx.lineTo(sx + fw * 0.06, hor - fh); ctx.quadraticCurveTo(sx + fw * 0.18, hor - fh * 0.45, sx + fw * 0.5, hor); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = mixHex(primaryHex, bgHex, 0.65); ctx.fillRect(0, hor, width, height - hor);
+        const tw = minDim * 0.19, th = minDim * 0.18, by = hor + minDim * 0.045, pw = tw * 0.085;
+        ctx.fillStyle = bgHex;
+        ctx.fillRect(sx - tw * 0.34, by - th, pw, th);
+        ctx.fillRect(sx + tw * 0.34 - pw, by - th, pw, th);
+        ctx.fillRect(sx - tw * 0.48, by - th * 0.76, tw * 0.96, pw * 0.75);
+        ctx.beginPath(); ctx.moveTo(sx - tw * 0.62, by - th * 1.06); ctx.quadraticCurveTo(sx, by - th * 0.95, sx + tw * 0.62, by - th * 1.06); ctx.lineTo(sx + tw * 0.55, by - th * 0.92); ctx.quadraticCurveTo(sx, by - th * 0.86, sx - tw * 0.55, by - th * 0.92); ctx.closePath(); ctx.fill();
+      } else if (id === 'glass-orbs') {
+        drawSilkMesh(ctx, rng, width, height, minDim, bgHex, primaryHex, accentHex, 3);
+        for (let i = 0; i < 6; i++) {
+          const ox = width * (0.18 + rng() * 0.64), oy = height * (0.2 + rng() * 0.6), or = minDim * (0.07 + rng() * 0.13);
+          const og = ctx.createRadialGradient(ox - or * 0.32, oy - or * 0.32, or * 0.08, ox, oy, or);
+          og.addColorStop(0, 'rgba(255,255,255,0.42)'); og.addColorStop(0.35, rgba(accentHex, 0.28)); og.addColorStop(0.85, rgba(primaryHex, 0.45)); og.addColorStop(1, rgba(accentHex, 0.6));
+          ctx.fillStyle = og; ctx.beginPath(); ctx.arc(ox, oy, or, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = Math.max(1, minDim * 0.0018); ctx.stroke();
+        }
+      } else if (id === 'desert-arches') {
+        const cx = width * 0.5, by = height * 0.84;
+        const sg = ctx.createRadialGradient(cx, height * 0.42, 0, cx, height * 0.42, minDim * 0.48);
+        sg.addColorStop(0, rgba(accentHex, 0.45)); sg.addColorStop(1, rgba(accentHex, 0));
+        ctx.fillStyle = sg; ctx.fillRect(0, 0, width, height);
+        for (let i = 0; i < 3; i++) {
+          const w = minDim * (0.58 - i * 0.13), h = minDim * (0.54 - i * 0.1), ar = w * 0.5, ty = by - h + ar;
+          ctx.fillStyle = mixHex(primaryHex, bgHex, i * 0.25);
+          ctx.beginPath(); ctx.moveTo(cx - w / 2, by); ctx.lineTo(cx - w / 2, ty); ctx.arc(cx, ty, ar, Math.PI, 0, false); ctx.lineTo(cx + w / 2, by); ctx.closePath(); ctx.fill();
+        }
+        const iw = minDim * 0.15, ih = minDim * 0.24;
+        ctx.fillStyle = rgba(accentHex, 0.85);
+        ctx.beginPath(); ctx.moveTo(cx - iw / 2, by); ctx.lineTo(cx - iw / 2, by - ih + iw / 2); ctx.arc(cx, by - ih + iw / 2, iw / 2, Math.PI, 0, false); ctx.lineTo(cx + iw / 2, by); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = bgHex; ctx.fillRect(0, by, width, height - by);
+      } else if (id === 'starry-pines') {
+        drawStars(ctx, rng, width, height, minDim, accentHex, 100, height * 0.72);
+        const mx = width * 0.74, my = height * 0.24, mr = minDim * 0.04;
+        ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = bgHex; ctx.beginPath(); ctx.arc(mx + mr * 0.38, my - mr * 0.14, mr * 0.92, 0, Math.PI * 2); ctx.fill();
+        for (let l = 0; l < 3; l++) {
+          const f = l / 3, by = height * (0.64 + f * 0.22), col = mixHex(primaryHex, bgHex, f * 0.75);
+          ctx.fillStyle = col; ctx.fillRect(0, by, width, height - by);
+          const cnt = Math.floor(width / (minDim * (0.028 + f * 0.014)));
+          for (let t = 0; t < cnt; t++) {
+            const tx = (t / cnt) * width + (rng() - 0.5) * 14, th = minDim * (0.06 + f * 0.05 + rng() * 0.05);
+            drawPineTree(ctx, tx, by + minDim * 0.02, th, th * 0.42, col);
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // UI HELPERS & RENDERING
+    // =========================================================================
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('-translate-y-4', 'opacity-0');
+      t.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => {
+        t.classList.add('-translate-y-4', 'opacity-0');
+        t.classList.remove('translate-y-0', 'opacity-100');
+      }, 2400);
+    }
+
+    function saveFavoritesToStorage() {
+      try { localStorage.setItem('monowall_app_favs_v2', JSON.stringify(state.favorites)); } catch (e) {}
+    }
+
+    function downloadWallpaper(item, device) {
+      const res = RESOLUTIONS[state.quality][device];
+      const off = document.createElement('canvas');
+      renderWallpaper(off, res.w, res.h, item);
+      const a = document.createElement('a');
+      const slug = (item.name || item.id || 'custom').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      a.download = `monowall-${slug}-${device}-${res.w}x${res.h}.png`;
+      a.href = off.toDataURL('image/png');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function renderExploreGrid() {
+      const grid = document.getElementById('explore-grid');
+      grid.innerHTML = '';
+      const filtered = state.catalog.filter((w) => {
+        if (state.category === 'all') return true;
+        if (state.category === 'new') return !!w.isNew;
+        return w.category === state.category;
+      });
+
+      document.getElementById('explore-count').textContent = `${filtered.length} wallpapers • Phone, Tablet & PC`;
+      document.getElementById('catalog-version-tag').textContent = `Catalog v${state.catalogVersion}`;
+
+      filtered.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'wall-card group relative rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer aspect-[9/16]';
+
+        const c = document.createElement('canvas');
+        c.className = 'w-full h-full block';
+        renderWallpaper(c, 270, 480, item);
+
+        const grad = document.createElement('div');
+        grad.className = 'absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex items-end justify-between gap-2';
+        grad.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-xs font-medium text-white truncate">${item.name}</p>
+            <p class="text-[10px] text-zinc-400 capitalize">${item.category}</p>
+          </div>
+        `;
+
+        if (item.isNew) {
+          const badge = document.createElement('span');
+          badge.className = 'absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-sky-500/90 text-[9px] font-bold uppercase tracking-wider text-black';
+          badge.textContent = 'NEW';
+          card.appendChild(badge);
+        }
+
+        card.appendChild(c);
+        card.appendChild(grad);
+        card.addEventListener('click', () => openViewer({ ...item }));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSavedGrid() {
+      const grid = document.getElementById('saved-grid');
+      grid.innerHTML = '';
+      document.getElementById('saved-total-label').textContent = `${state.favorites.length} saved`;
+
+      if (!state.favorites.length) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center">
+            <p class="text-sm text-zinc-400">No saved wallpapers yet</p>
+            <p class="text-xs text-zinc-600 mt-1">Tap the heart on any wallpaper or custom creation to keep it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      state.favorites.forEach((fav) => {
+        const card = document.createElement('div');
+        card.className = 'wall-card relative rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-800/80 cursor-pointer aspect-[9/16]';
+        const c = document.createElement('canvas');
+        c.className = 'w-full h-full block';
+        renderWallpaper(c, 270, 480, fav);
+
+        const bar = document.createElement('div');
+        bar.className = 'absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent flex items-center justify-between gap-1';
+        bar.innerHTML = `
+          <span class="text-xs font-medium text-white truncate">${fav.name || 'Custom'}</span>
+          <button class="rm-fav p-1 rounded-full bg-black/50 text-zinc-300 hover:text-rose-400 cursor-pointer" title="Remove">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        `;
+        bar.querySelector('.rm-fav').addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.favorites = state.favorites.filter((f) => f.favId !== fav.favId);
+          saveFavoritesToStorage();
+          renderSavedGrid();
+          showToast('Removed from Saved');
+        });
+
+        card.appendChild(c);
+        card.appendChild(bar);
+        card.addEventListener('click', () => openViewer({ ...fav }));
+        grid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // FULL-SCREEN VIEWER
+    // =========================================================================
+    function openViewer(item) {
+      state.viewer.item = item;
+      state.viewer.open = true;
+      document.getElementById('viewer-modal').classList.remove('hidden');
+      document.getElementById('tweak-sheet').classList.add('hidden');
+      renderViewer();
+    }
+
+    function renderViewer() {
+      const item = state.viewer.item;
+      if (!item) return;
+      const dev = state.viewer.device;
+      const frame = document.getElementById('viewer-frame');
+      const canvas = document.getElementById('canvas-viewer');
+      const res = RESOLUTIONS[state.quality][dev];
+
+      document.getElementById('viewer-title').textContent = item.name || 'Custom Creation';
+      const devName = dev === 'android' ? 'Phone' : dev === 'tablet' ? 'Tablet' : 'Windows';
+      document.getElementById('viewer-subtitle').textContent = `${devName} • ${res.label}`;
+      document.getElementById('viewer-dl-label').textContent = `Download ${devName} PNG`;
+
+      document.querySelectorAll('.vdev-btn').forEach((b) => {
+        b.className = b.dataset.vdev === dev
+          ? 'vdev-btn px-3 py-1 rounded-full text-xs font-medium bg-white text-black transition cursor-pointer'
+          : 'vdev-btn px-3 py-1 rounded-full text-xs font-medium text-zinc-300 hover:text-white transition cursor-pointer';
+      });
+
+      if (dev === 'android') {
+        frame.className = 'relative w-[240px] sm:w-[270px] aspect-[9/20] rounded-[30px] overflow-hidden bg-black border border-white/15 shadow-2xl transition-all';
+        renderWallpaper(canvas, 360, 800, item);
+      } else if (dev === 'tablet') {
+        frame.className = 'relative w-full max-w-[540px] aspect-[16/10] rounded-[22px] overflow-hidden bg-black border border-white/15 shadow-2xl transition-all';
+        renderWallpaper(canvas, 800, 500, item);
+      } else {
+        frame.className = 'relative w-full max-w-[600px] aspect-[16/9] rounded-2xl overflow-hidden bg-black border border-white/15 shadow-2xl transition-all';
+        renderWallpaper(canvas, 960, 540, item);
+      }
+
+      const clock = document.getElementById('viewer-clock-overlay');
+      if (state.viewer.showClock) clock.classList.remove('hidden');
+      else clock.classList.add('hidden');
+
+      document.getElementById('tweak-amoled').checked = !!item.amoled;
+      document.getElementById('tweak-quality').value = state.quality;
+    }
+
+    // =========================================================================
+    // GUIDED CREATOR
+    // =========================================================================
+    function renderCreatorPreview() {
+      const c = state.creator;
+      const frame = document.getElementById('create-frame');
+      const vp = document.getElementById('create-viewport');
+      const canvas = document.getElementById('canvas-create');
+
+      const item = {
+        isCustom: true,
+        name: c.text ? c.text.trim() : 'Custom Creation',
+        bg: c.bg,
+        primary: c.primary,
+        accent: c.accent,
+        amoled: c.amoled || c.bgType === 'amoled',
+        seed: c.seed,
+        bgType: c.bgType,
+        celestial: c.celestial,
+        terrain: c.terrain,
+        overlay: c.overlay,
+        stars: c.stars,
+        text: c.text
+      };
+
+      if (c.device === 'android') {
+        frame.className = 'w-[170px] rounded-[26px] overflow-hidden bg-black p-1.5 border border-zinc-700/80 shadow-2xl transition-all';
+        vp.className = 'w-full aspect-[9/20] rounded-[20px] overflow-hidden bg-black';
+        renderWallpaper(canvas, 270, 600, item);
+      } else if (c.device === 'tablet') {
+        frame.className = 'w-full max-w-[340px] rounded-[18px] overflow-hidden bg-black p-1.5 border border-zinc-700/80 shadow-2xl transition-all';
+        vp.className = 'w-full aspect-[16/10] rounded-[12px] overflow-hidden bg-black';
+        renderWallpaper(canvas, 480, 300, item);
+      } else {
+        frame.className = 'w-full max-w-[380px] rounded-xl overflow-hidden bg-black p-1.5 border border-zinc-700/80 shadow-2xl transition-all';
+        vp.className = 'w-full aspect-[16/9] rounded-lg overflow-hidden bg-black';
+        renderWallpaper(canvas, 640, 360, item);
+      }
+      return item;
+    }
+
+    function renderPaletteButtons(containerId, onSelect) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      PALETTES.forEach((p) => {
+        const b = document.createElement('button');
+        b.title = p.name;
+        b.className = 'h-7 rounded-lg border border-zinc-800 hover:border-white overflow-hidden flex cursor-pointer transition';
+        b.innerHTML = `
+          <span class="flex-1 h-full" style="background:${p.bg}"></span>
+          <span class="flex-1 h-full" style="background:${p.primary}"></span>
+          <span class="flex-1 h-full" style="background:${p.accent}"></span>
+        `;
+        b.addEventListener('click', () => onSelect(p));
+        el.appendChild(b);
+      });
+    }
+
+    // =========================================================================
+    // OTA DROP CHECKER (WORKS WITH REMOTE JSON OR SIMULATED DROP #2)
+    // =========================================================================
+    async function checkOtaDrops() {
+      if (REMOTE_CATALOG_URL) {
+        try {
+          const resp = await fetch(REMOTE_CATALOG_URL, { cache: 'no-store' });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && Array.isArray(data.wallpapers)) {
+              state.catalog = data.wallpapers;
+              state.catalogVersion = data.catalog_version || '2.0';
+              renderExploreGrid();
+              showToast(`Synced Catalog v${state.catalogVersion}`);
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!state.otaDropped) {
+        state.otaDropped = true;
+        state.catalogVersion = '1.2';
+        state.catalog = [...OTA_DROP_2, ...state.catalog];
+        document.getElementById('ota-banner').classList.remove('hidden');
+        document.getElementById('ota-dot').classList.add('hidden');
+        document.getElementById('ota-btn-label').textContent = 'Up to date';
+        renderExploreGrid();
+        showToast('Drop #2 received: 6 new wallpapers added!');
+      } else {
+        showToast(`Catalog v${state.catalogVersion} is up to date (${state.catalog.length} wallpapers)`);
+      }
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS
+    // =========================================================================
+    function bindEvents() {
+      // Bottom Nav Tabs
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.activeTab = tab.dataset.tab;
+          ['explore', 'create', 'saved'].forEach((v) => {
+            document.getElementById(`view-${v}`).classList.toggle('hidden', v !== state.activeTab);
+          });
+          document.querySelectorAll('.nav-tab').forEach((t) => {
+            t.className = t.dataset.tab === state.activeTab
+              ? 'nav-tab flex flex-col items-center justify-center gap-1 text-white transition cursor-pointer'
+              : 'nav-tab flex flex-col items-center justify-center gap-1 text-zinc-500 hover:text-zinc-300 transition cursor-pointer';
+          });
+          if (state.activeTab === 'create') renderCreatorPreview();
+          if (state.activeTab === 'saved') renderSavedGrid();
+        });
+      });
+
+      // Category Pills
+      document.querySelectorAll('.cat-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.category = pill.dataset.cat;
+          document.querySelectorAll('.cat-pill').forEach((p) => {
+            p.className = p.dataset.cat === state.category
+              ? 'cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white text-black shrink-0 transition cursor-pointer'
+              : 'cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-zinc-400 hover:text-white shrink-0 transition cursor-pointer';
+          });
+          renderExploreGrid();
+        });
+      });
+
+      // OTA Drop Check & Banner
+      document.getElementById('btn-ota-check').addEventListener('click', checkOtaDrops);
+      document.getElementById('btn-ota-dismiss').addEventListener('click', () => {
+        document.getElementById('ota-banner').classList.add('hidden');
+        document.querySelector('.cat-pill[data-cat="new"]').click();
+      });
+
+      // Full-screen Viewer Controls
+      document.getElementById('btn-viewer-close').addEventListener('click', () => {
+        document.getElementById('viewer-modal').classList.add('hidden');
+      });
+      document.querySelectorAll('.vdev-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.viewer.device = b.dataset.vdev;
+          renderViewer();
+        });
+      });
+      document.getElementById('btn-viewer-clock').addEventListener('click', () => {
+        state.viewer.showClock = !state.viewer.showClock;
+        renderViewer();
+      });
+      document.getElementById('btn-viewer-tweak').addEventListener('click', () => {
+        document.getElementById('tweak-sheet').classList.toggle('hidden');
+      });
+      document.getElementById('btn-tweak-close').addEventListener('click', () => {
+        document.getElementById('tweak-sheet').classList.add('hidden');
+      });
+      document.getElementById('tweak-amoled').addEventListener('change', (e) => {
+        if (!state.viewer.item) return;
+        state.viewer.item.amoled = e.target.checked;
+        renderViewer();
+      });
+      document.getElementById('tweak-quality').addEventListener('change', (e) => {
+        state.quality = e.target.value;
+        renderViewer();
+      });
+      document.getElementById('btn-tweak-shuffle').addEventListener('click', () => {
+        if (!state.viewer.item) return;
+        state.viewer.item.seed = Math.floor(1000 + Math.random() * 9000);
+        renderViewer();
+      });
+      document.getElementById('btn-viewer-fav').addEventListener('click', () => {
+        if (!state.viewer.item) return;
+        state.favorites.unshift({ ...state.viewer.item, favId: Date.now() + Math.random() });
+        saveFavoritesToStorage();
+        showToast('Saved to your collection');
+      });
+      document.getElementById('btn-viewer-dl').addEventListener('click', () => {
+        if (!state.viewer.item) return;
+        downloadWallpaper(state.viewer.item, state.viewer.device);
+        showToast('Downloaded PNG');
+      });
+      document.getElementById('btn-viewer-dl-all').addEventListener('click', () => {
+        if (!state.viewer.item) return;
+        ['android', 'tablet', 'windows'].forEach((d, idx) => setTimeout(() => downloadWallpaper(state.viewer.item, d), idx * 250));
+        showToast('Downloading Phone, Tablet & Windows PNGs');
+      });
+
+      // Tweak Sheet Palettes
+      renderPaletteButtons('tweak-palettes', (p) => {
+        if (!state.viewer.item) return;
+        state.viewer.item.palette = p.id;
+        state.viewer.item.bg = p.bg;
+        state.viewer.item.primary = p.primary;
+        state.viewer.item.accent = p.accent;
+        state.viewer.item.amoled = p.id === 'amoled' || p.id === 'obsidian';
+        renderViewer();
+      });
+
+      // Creator Steps & Controls
+      document.querySelectorAll('.step-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const step = parseInt(b.dataset.step, 10);
+          state.creator.step = step;
+          [1, 2, 3].forEach((s) => document.getElementById(`create-step-${s}`).classList.toggle('hidden', s !== step));
+          document.querySelectorAll('.step-btn').forEach((sb) => {
+            sb.className = parseInt(sb.dataset.step, 10) === step
+              ? 'step-btn py-2 rounded-xl text-xs font-medium bg-zinc-800 text-white transition cursor-pointer'
+              : 'step-btn py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white transition cursor-pointer';
+          });
+        });
+      });
+
+      document.querySelectorAll('.cdev-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.creator.device = b.dataset.cdev;
+          document.querySelectorAll('.cdev-btn').forEach((cb) => {
+            cb.className = cb.dataset.cdev === state.creator.device
+              ? 'cdev-btn px-3.5 py-1 rounded-full text-xs font-medium bg-white text-black transition cursor-pointer'
+              : 'cdev-btn px-3.5 py-1 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition cursor-pointer';
+          });
+          renderCreatorPreview();
+        });
+      });
+
+      const bindC = (id, key, isInt = false) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          state.creator[key] = isInt ? parseInt(e.target.value, 10) : e.target.value;
+          if (id === 'c-stars') document.getElementById('c-stars-val').textContent = state.creator.stars;
+          if (key === 'bgType') state.creator.amoled = state.creator.bgType === 'amoled';
+          renderCreatorPreview();
+        });
+      };
+      bindC('c-bg-type', 'bgType');
+      bindC('c-celestial', 'celestial');
+      bindC('c-terrain', 'terrain');
+      bindC('c-overlay', 'overlay');
+      bindC('c-text', 'text');
+      bindC('c-stars', 'stars', true);
+      bindC('c-col-bg', 'bg');
+      bindC('c-col-primary', 'primary');
+      bindC('c-col-accent', 'accent');
+
+      renderPaletteButtons('create-palettes', (p) => {
+        state.creator.palette = p.id;
+        state.creator.bg = p.bg;
+        state.creator.primary = p.primary;
+        state.creator.accent = p.accent;
+        state.creator.amoled = p.id === 'amoled' || p.id === 'obsidian';
+        document.getElementById('c-col-bg').value = p.bg;
+        document.getElementById('c-col-primary').value = p.primary;
+        document.getElementById('c-col-accent').value = p.accent;
+        renderCreatorPreview();
+      });
+
+      document.getElementById('btn-create-shuffle').addEventListener('click', () => {
+        const pick = (a) => a[Math.floor(Math.random() * a.length)];
+        const pal = pick(PALETTES);
+        Object.assign(state.creator, {
+          palette: pal.id,
+          bg: pal.bg,
+          primary: pal.primary,
+          accent: pal.accent,
+          amoled: pal.id === 'amoled' || pal.id === 'obsidian',
+          seed: Math.floor(1000 + Math.random() * 9000),
+          bgType: pick(['gradient', 'mesh', 'radial', 'amoled']),
+          celestial: pick(['moon', 'crescent', 'eclipse', 'sliced', 'aurora', 'none']),
+          terrain: pick(['triangles', 'alpine', 'dunes', 'ocean', 'pines', 'grid', 'none']),
+          overlay: pick(['none', 'none', 'orbits', 'contours', 'orbs', 'frame']),
+          stars: pick([0, 30, 60, 100])
+        });
+        document.getElementById('c-bg-type').value = state.creator.bgType;
+        document.getElementById('c-celestial').value = state.creator.celestial;
+        document.getElementById('c-terrain').value = state.creator.terrain;
+        document.getElementById('c-overlay').value = state.creator.overlay;
+        document.getElementById('c-stars').value = state.creator.stars;
+        document.getElementById('c-stars-val').textContent = state.creator.stars;
+        document.getElementById('c-col-bg').value = state.creator.bg;
+        document.getElementById('c-col-primary').value = state.creator.primary;
+        document.getElementById('c-col-accent').value = state.creator.accent;
+        renderCreatorPreview();
+      });
+
+      document.getElementById('btn-create-save').addEventListener('click', () => {
+        const item = renderCreatorPreview();
+        state.favorites.unshift({ ...item, favId: Date.now() + Math.random() });
+        saveFavoritesToStorage();
+        showToast('Saved custom wallpaper');
+      });
+
+      document.querySelectorAll('.c-dl-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          downloadWallpaper(renderCreatorPreview(), b.dataset.cdl);
+          showToast(`Downloaded ${b.dataset.cdl} PNG`);
+        });
+      });
+
+      document.getElementById('btn-create-dl-all').addEventListener('click', () => {
+        const item = renderCreatorPreview();
+        ['android', 'tablet', 'windows'].forEach((d, idx) => setTimeout(() => downloadWallpaper(item, d), idx * 250));
+        showToast('Downloading Phone, Tablet & Windows PNGs');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      bindEvents();
+      renderExploreGrid();
+    });
+  </script>
+</body>
+</html>
