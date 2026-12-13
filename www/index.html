@@ -420,9 +420,9 @@
 
   <script>
     // =========================================================================
-    // OTA CLOUD CATALOG CONFIG (Replace with your GitHub / jsDelivr URL in APK)
+    // OTA CLOUD CATALOG CONFIG (GitHub Pages Live URL)
     // =========================================================================
-    const REMOTE_CATALOG_URL = 'https://cdn.jsdelivr.net/gh/nhplanet19-glitch/monowall-app@main/catalog/wallpapers.json';
+    const REMOTE_CATALOG_URL = 'https://nhplanet19-glitch.github.io/monowall-app/catalog/wallpapers.json';
 
     const RESOLUTIONS = {
       standard: {
@@ -485,7 +485,7 @@
       { id: 'zen-horizon',       name: 'Solitary Moon',      category: 'scenery',   palette: 'ember',      amoled: false, seed: 4021, drop: 1 }
     ];
 
-    // Simulated OTA Drop #2 (Demonstrates instant over-the-air wallpaper additions without APK update)
+    // Simulated OTA Drop #2 (Fallback if remote catalog is unreachable)
     const OTA_DROP_2 = [
       { id: 'tri-peaks',       uid: 'drop2-crimson-peaks',  name: 'Crimson Peaks',     category: 'landscape', palette: 'ember',      amoled: false, seed: 9812, drop: 2, isNew: true },
       { id: 'amoled-eclipse',  uid: 'drop2-cyan-eclipse',   name: 'AMOLED Halo',       category: 'amoled',    palette: 'obsidian',   amoled: true,  seed: 7314, drop: 2, isNew: true },
@@ -1430,7 +1430,7 @@
     async function checkOtaDrops() {
       if (REMOTE_CATALOG_URL) {
         try {
-          const resp = await fetch(REMOTE_CATALOG_URL, { cache: 'no-store' });
+          const resp = await fetch(`${REMOTE_CATALOG_URL}?t=${Date.now()}`, { cache: 'no-store' });
           if (resp.ok) {
             const data = await resp.json();
             if (data && Array.isArray(data.wallpapers)) {
@@ -1542,12 +1542,10 @@
       document.getElementById('btn-viewer-dl').addEventListener('click', () => {
         if (!state.viewer.item) return;
         downloadWallpaper(state.viewer.item, state.viewer.device);
-        showToast('Downloaded PNG');
       });
       document.getElementById('btn-viewer-dl-all').addEventListener('click', () => {
         if (!state.viewer.item) return;
         ['android', 'tablet', 'windows'].forEach((d, idx) => setTimeout(() => downloadWallpaper(state.viewer.item, d), idx * 250));
-        showToast('Downloading Phone, Tablet & Windows PNGs');
       });
 
       // Tweak Sheet Palettes
@@ -1655,14 +1653,12 @@
       document.querySelectorAll('.c-dl-btn').forEach((b) => {
         b.addEventListener('click', () => {
           downloadWallpaper(renderCreatorPreview(), b.dataset.cdl);
-          showToast(`Downloaded ${b.dataset.cdl} PNG`);
         });
       });
 
       document.getElementById('btn-create-dl-all').addEventListener('click', () => {
         const item = renderCreatorPreview();
         ['android', 'tablet', 'windows'].forEach((d, idx) => setTimeout(() => downloadWallpaper(item, d), idx * 250));
-        showToast('Downloading Phone, Tablet & Windows PNGs');
       });
     }
 
@@ -1670,6 +1666,7 @@
       lucide.createIcons();
       bindEvents();
       renderExploreGrid();
+      checkOtaDrops();
     });
   </script>
 </body>
