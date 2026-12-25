@@ -1,7 +1,58 @@
 {
-    "catalog_version":  "1.6",
-    "drop_message":  "Flagship Drop #5 — Alpine Dusk Ultra-Detailed Scenery Wallpaper",
+    "catalog_version":  "1.7",
+    "drop_message":  "Drop #6 — 3 New Flagship Scenery Wallpapers",
     "wallpapers":  [
+                       {
+                           "id":  "misty-coastal-shrine",
+                           "uid":  "drop6-misty-coastal-shrine",
+                           "name":  "Misty Coastal Shrine",
+                           "category":  "scenery",
+                           "type":  "scenery",
+                           "renderer":  "detailed_scene",
+                           "palette":  "sakura",
+                           "bg":  "#080b1c",
+                           "primary":  "#3b2442",
+                           "accent":  "#f7ba8e",
+                           "amoled":  false,
+                           "seed":  8101,
+                           "drop":  6,
+                           "featured":  true,
+                           "isNew":  true
+                       },
+                       {
+                           "id":  "aurora-fjord-cabin",
+                           "uid":  "drop6-aurora-fjord-cabin",
+                           "name":  "Aurora Fjord Cabin",
+                           "category":  "scenery",
+                           "type":  "scenery",
+                           "renderer":  "detailed_scene",
+                           "palette":  "aurora",
+                           "bg":  "#020612",
+                           "primary":  "#0c2636",
+                           "accent":  "#34d399",
+                           "amoled":  false,
+                           "seed":  8202,
+                           "drop":  6,
+                           "featured":  true,
+                           "isNew":  true
+                       },
+                       {
+                           "id":  "desert-canyon-dusk",
+                           "uid":  "drop6-desert-canyon-dusk",
+                           "name":  "Desert Canyon Dusk",
+                           "category":  "landscape",
+                           "type":  "scenery",
+                           "renderer":  "detailed_scene",
+                           "palette":  "ember",
+                           "bg":  "#0d0b22",
+                           "primary":  "#662b4d",
+                           "accent":  "#ffd485",
+                           "amoled":  false,
+                           "seed":  8303,
+                           "drop":  6,
+                           "featured":  true,
+                           "isNew":  true
+                       },
                        {
                            "id":  "alpine-dusk-flagship",
                            "uid":  "drop5-alpine-dusk-flagship",
@@ -16,8 +67,7 @@
                            "amoled":  false,
                            "seed":  7419,
                            "drop":  5,
-                           "featured":  true,
-                           "isNew":  true
+                           "featured":  true
                        },
                        {
                            "seed":  9201,
@@ -26,7 +76,6 @@
                            "category":  "amoled",
                            "drop":  4,
                            "amoled":  true,
-                           "isNew":  true,
                            "name":  "Obsidian Prism",
                            "uid":  "drop4-obsidian-prism"
                        },
@@ -37,7 +86,6 @@
                            "category":  "amoled",
                            "drop":  4,
                            "amoled":  true,
-                           "isNew":  true,
                            "name":  "Neon Orbital",
                            "uid":  "drop4-neon-orbital"
                        },
@@ -48,7 +96,6 @@
                            "category":  "scenery",
                            "drop":  4,
                            "amoled":  false,
-                           "isNew":  true,
                            "name":  "Kyoto Mist",
                            "uid":  "drop4-kyoto-mist"
                        },
@@ -59,7 +106,6 @@
                            "category":  "scenery",
                            "drop":  4,
                            "amoled":  false,
-                           "isNew":  true,
                            "name":  "Dusk Lagoon",
                            "uid":  "drop4-dusk-lagoon"
                        },
@@ -70,7 +116,6 @@
                            "category":  "landscape",
                            "drop":  4,
                            "amoled":  false,
-                           "isNew":  true,
                            "name":  "Emerald Pines",
                            "uid":  "drop4-emerald-pines"
                        },
@@ -81,7 +126,6 @@
                            "category":  "landscape",
                            "drop":  4,
                            "amoled":  false,
-                           "isNew":  true,
                            "name":  "Amber Dunes",
                            "uid":  "drop4-amber-dunes"
                        },
@@ -92,7 +136,6 @@
                            "category":  "aesthetic",
                            "drop":  4,
                            "amoled":  false,
-                           "isNew":  true,
                            "name":  "Synth Horizon",
                            "uid":  "drop4-synth-horizon"
                        },
@@ -103,7 +146,6 @@
                            "category":  "aesthetic",
                            "drop":  4,
                            "amoled":  false,
-                           "isNew":  true,
                            "name":  "Deep Nebula",
                            "uid":  "drop4-deep-nebula"
                        },
@@ -114,7 +156,6 @@
                            "category":  "abstract",
                            "drop":  4,
                            "amoled":  false,
-                           "isNew":  true,
                            "name":  "Prism Orbs",
                            "uid":  "drop4-prism-orbs"
                        },
@@ -125,7 +166,6 @@
                            "category":  "abstract",
                            "drop":  4,
                            "amoled":  false,
-                           "isNew":  true,
                            "name":  "Terracotta Grid",
                            "uid":  "drop4-terracotta-grid"
                        },
@@ -137,8 +177,7 @@
                            "palette":  "amoled",
                            "amoled":  true,
                            "seed":  9101,
-                           "drop":  3,
-                           "isNew":  true
+                           "drop":  3
                        },
                        {
                            "id":  "contour-topo",
@@ -150,8 +189,7 @@
                            "accent":  "#38BDF8",
                            "amoled":  true,
                            "seed":  9102,
-                           "drop":  3,
-                           "isNew":  true
+                           "drop":  3
                        },
                        {
                            "id":  "tri-peaks",
@@ -161,8 +199,7 @@
                            "palette":  "nordic",
                            "amoled":  false,
                            "seed":  9103,
-                           "drop":  3,
-                           "isNew":  true
+                           "drop":  3
                        },
                        {
                            "id":  "tri-peaks",
@@ -172,8 +209,7 @@
                            "palette":  "ember",
                            "amoled":  false,
                            "seed":  9104,
-                           "drop":  3,
-                           "isNew":  true
+                           "drop":  3
                        },
                        {
                            "id":  "aurora-borealis",
@@ -183,8 +219,7 @@
                            "palette":  "aurora",
                            "amoled":  false,
                            "seed":  9105,
-                           "drop":  3,
-                           "isNew":  true
+                           "drop":  3
                        },
                        {
                            "id":  "aurora-borealis",
@@ -194,8 +229,7 @@
                            "palette":  "pine",
                            "amoled":  false,
                            "seed":  9106,
-                           "drop":  3,
-                           "isNew":  true
+                           "drop":  3
                        },
                        {
                            "id":  "silk-mesh",
@@ -205,8 +239,7 @@
                            "palette":  "sakura",
                            "amoled":  false,
                            "seed":  9107,
-                           "drop":  3,
-                           "isNew":  true
+                           "drop":  3
                        },
                        {
                            "id":  "silk-mesh",
@@ -216,8 +249,7 @@
                            "palette":  "terracotta",
                            "amoled":  false,
                            "seed":  9108,
-                           "drop":  3,
-                           "isNew":  true
+                           "drop":  3
                        },
                        {
                            "id":  "contour-topo",
@@ -227,8 +259,7 @@
                            "palette":  "synthwave",
                            "amoled":  false,
                            "seed":  9109,
-                           "drop":  3,
-                           "isNew":  true
+                           "drop":  3
                        },
                        {
                            "id":  "silk-mesh",
@@ -238,8 +269,7 @@
                            "palette":  "sandstone",
                            "amoled":  false,
                            "seed":  9110,
-                           "drop":  3,
-                           "isNew":  true
+                           "drop":  3
                        },
                        {
                            "id":  "contour-topo",
@@ -251,8 +281,7 @@
                            "accent":  "#18181b",
                            "amoled":  false,
                            "seed":  8842,
-                           "drop":  2,
-                           "isNew":  true
+                           "drop":  2
                        },
                        {
                            "id":  "tri-peaks",
@@ -262,8 +291,7 @@
                            "palette":  "ember",
                            "amoled":  false,
                            "seed":  9812,
-                           "drop":  2,
-                           "isNew":  true
+                           "drop":  2
                        },
                        {
                            "id":  "amoled-eclipse",
@@ -273,8 +301,7 @@
                            "palette":  "obsidian",
                            "amoled":  true,
                            "seed":  7314,
-                           "drop":  2,
-                           "isNew":  true
+                           "drop":  2
                        },
                        {
                            "id":  "silk-mesh",
@@ -284,8 +311,7 @@
                            "palette":  "sakura",
                            "amoled":  false,
                            "seed":  2944,
-                           "drop":  2,
-                           "isNew":  true
+                           "drop":  2
                        },
                        {
                            "id":  "aurora-borealis",
@@ -295,8 +321,7 @@
                            "palette":  "dusk",
                            "amoled":  false,
                            "seed":  6188,
-                           "drop":  2,
-                           "isNew":  true
+                           "drop":  2
                        },
                        {
                            "id":  "amoled-ribbon",
@@ -306,8 +331,7 @@
                            "palette":  "pine",
                            "amoled":  true,
                            "seed":  4419,
-                           "drop":  2,
-                           "isNew":  true
+                           "drop":  2
                        },
                        {
                            "id":  "desert-arches",
@@ -317,8 +341,7 @@
                            "palette":  "midnight",
                            "amoled":  false,
                            "seed":  8055,
-                           "drop":  2,
-                           "isNew":  true
+                           "drop":  2
                        },
                        {
                            "id":  "tri-peaks",
