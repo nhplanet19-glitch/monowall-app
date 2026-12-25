@@ -1,7 +1,119 @@
 {
-  "catalog_version": "1.3",
-  "drop_message": "Drop #2 Arrived — 6 New Minimal & AMOLED Wallpapers",
+  "catalog_version": "1.4",
+  "drop_message": "Drop #3 Arrived — 10 New AMOLED, Landscape, Scenery, Aesthetic & Abstract Wallpapers",
   "wallpapers": [
+     { 
+      "id": "amoled-eclipse",
+      "uid": "drop3-obsidian-corona",
+      "name": "Obsidian Corona",
+      "category": "amoled",
+      "palette": "amoled",
+      "amoled": true,
+      "seed": 9101,
+      "drop": 3,
+      "isNew": true
+    },
+    {
+      "id": "contour-topo",
+      "uid": "drop3-void-contours",
+      "name": "Void Contours",
+      "category": "amoled",
+      "bg": "#000000",
+      "primary": "#1A1F2E",
+      "accent": "#38BDF8",
+      "amoled": true,
+      "seed": 9102,
+      "drop": 3,
+      "isNew": true
+    },
+    {
+      "id": "tri-peaks",
+      "uid": "drop3-nordic-ridge",
+      "name": "Nordic Ridge",
+      "category": "landscape",
+      "palette": "nordic",
+      "amoled": false,
+      "seed": 9103,
+      "drop": 3,
+      "isNew": true
+    },
+    {
+      "id": "tri-peaks",
+      "uid": "drop3-ember-dunes",
+      "name": "Ember Dunes",
+      "category": "landscape",
+      "palette": "ember",
+      "amoled": false,
+      "seed": 9104,
+      "drop": 3,
+      "isNew": true
+    },
+    {
+      "id": "aurora-borealis",
+      "uid": "drop3-midnight-aurora",
+      "name": "Midnight Aurora",
+      "category": "scenery",
+      "palette": "aurora",
+      "amoled": false,
+      "seed": 9105,
+      "drop": 3,
+      "isNew": true
+    },
+    {
+      "id": "aurora-borealis",
+      "uid": "drop3-pine-horizon",
+      "name": "Pine Horizon",
+      "category": "scenery",
+      "palette": "pine",
+      "amoled": false,
+      "seed": 9106,
+      "drop": 3,
+      "isNew": true
+    },
+    {
+      "id": "silk-mesh",
+      "uid": "drop3-sakura-veil",
+      "name": "Sakura Veil",
+      "category": "aesthetic",
+      "palette": "sakura",
+      "amoled": false,
+      "seed": 9107,
+      "drop": 3,
+      "isNew": true
+    },
+    {
+      "id": "silk-mesh",
+      "uid": "drop3-terracotta-bloom",
+      "name": "Terracotta Bloom",
+      "category": "aesthetic",
+      "palette": "terracotta",
+      "amoled": false,
+      "seed": 9108,
+      "drop": 3,
+      "isNew": true
+    },
+    {
+      "id": "contour-topo",
+      "uid": "drop3-synth-topo",
+      "name": "Synthwave Topo",
+      "category": "abstract",
+      "palette": "synthwave",
+      "amoled": false,
+      "seed": 9109,
+      "drop": 3,
+      "isNew": true
+    },
+    {
+      "id": "silk-mesh",
+      "uid": "drop3-sandstone-drift",
+      "name": "Sandstone Drift",
+      "category": "abstract",
+      "palette": "sandstone",
+      "amoled": false,
+      "seed": 9110,
+      "drop": 3,
+      "isNew": true
+    },
     {
       "id": "contour-topo",
       "uid": "drop-porcelain-warp",
