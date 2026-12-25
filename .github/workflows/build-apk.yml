@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -39,8 +42,47 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Prepare public APK filename
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk MONO-WALL.apk
+
       - name: Upload MONO-WALL.apk artifact
         uses: actions/upload-artifact@v4
         with:
           name: MONO-WALL-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: MONO-WALL.apk
+
+      - name: Publish / Update Public GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CAT_VER=$(node -p "require('./catalog/wallpapers.json').catalog_version")
+          DROP_MSG=$(node -p "require('./catalog/wallpapers.json').drop_message || 'Latest build'")
+          WALL_COUNT=$(node -p "require('./catalog/wallpapers.json').wallpapers.length")
+          SHORT_SHA=$(git rev-parse --short HEAD)
+          TITLE="MONO.WALL — Latest (Catalog v${CAT_VER})"
+          NOTES=$(cat <<EOF
+          **Public Android APK — No GitHub Sign-In Required**
+
+          - **Direct Download:** \`MONO-WALL.apk\` (attached below)
+          - **Catalog Version:** \`v${CAT_VER}\` (${WALL_COUNT} wallpapers)
+          - **Latest Drop:** ${DROP_MSG}
+          - **Build Commit:** \`${SHORT_SHA}\`
+
+          > This release updates automatically on every push to \`main\`. Wallpapers and UI also sync over-the-air on launch!
+          EOF
+          )
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -fa latest -m "MONO.WALL latest build (${SHORT_SHA}, catalog v${CAT_VER})"
+          git push origin refs/tags/latest --force
+
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest MONO-WALL.apk --clobber
+            gh release edit latest --title "$TITLE" --notes "$NOTES" --latest
+          else
+            gh release create latest MONO-WALL.apk \
+              --title "$TITLE" \
+              --notes "$NOTES" \
+              --latest
+          fi
