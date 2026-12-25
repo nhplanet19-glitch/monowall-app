@@ -1,7 +1,24 @@
 {
-    "catalog_version":  "1.5",
-    "drop_message":  "Drop #4 Arrived — 10 New Diverse Wallpapers",
+    "catalog_version":  "1.6",
+    "drop_message":  "Flagship Drop #5 — Alpine Dusk Ultra-Detailed Scenery Wallpaper",
     "wallpapers":  [
+                       {
+                           "id":  "alpine-dusk-flagship",
+                           "uid":  "drop5-alpine-dusk-flagship",
+                           "name":  "Alpine Dusk — Flagship",
+                           "category":  "scenery",
+                           "type":  "scenery",
+                           "renderer":  "detailed_scene",
+                           "palette":  "midnight",
+                           "bg":  "#040916",
+                           "primary":  "#2e2b50",
+                           "accent":  "#f8cc90",
+                           "amoled":  false,
+                           "seed":  7419,
+                           "drop":  5,
+                           "featured":  true,
+                           "isNew":  true
+                       },
                        {
                            "seed":  9201,
                            "id":  "amoled-prism",
