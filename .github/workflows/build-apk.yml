@@ -36,6 +36,64 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Apply MONO.WALL Android launcher icons
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          import os
+          from PIL import Image, ImageDraw
+
+          src = Image.open("www/logo.png").convert("RGBA")
+          bg_color = (13, 14, 18, 255)  # #0d0e12 matches dark glass logo background
+          res_root = "android/app/src/main/res"
+
+          legacy_sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          fg_sizes = {
+              "mipmap-mdpi": 108,
+              "mipmap-hdpi": 162,
+              "mipmap-xhdpi": 216,
+              "mipmap-xxhdpi": 324,
+              "mipmap-xxxhdpi": 432,
+          }
+
+          for folder, sz in legacy_sizes.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              icon = src.resize((sz, sz), Image.Resampling.LANCZOS)
+              icon.save(os.path.join(out_dir, "ic_launcher.png"), "PNG")
+
+              # Circular mask for ic_launcher_round.png
+              mask = Image.new("L", (sz, sz), 0)
+              draw = ImageDraw.Draw(mask)
+              draw.ellipse((0, 0, sz - 1, sz - 1), fill=255)
+              round_icon = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+              round_icon.paste(icon, (0, 0), mask)
+              round_icon.save(os.path.join(out_dir, "ic_launcher_round.png"), "PNG")
+
+          for folder, sz in fg_sizes.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              # Adaptive icon safe zone (~68% center so squircle glass rim never clips)
+              inner = int(sz * 0.68)
+              fg = Image.new("RGBA", (sz, sz), bg_color)
+              resized = src.resize((inner, inner), Image.Resampling.LANCZOS)
+              offset = (sz - inner) // 2
+              fg.paste(resized, (offset, offset), resized)
+              fg.save(os.path.join(out_dir, "ic_launcher_foreground.png"), "PNG")
+
+          values_dir = os.path.join(res_root, "values")
+          os.makedirs(values_dir, exist_ok=True)
+          with open(os.path.join(values_dir, "ic_launcher_background.xml"), "w", encoding="utf-8") as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0d0e12</color>\n</resources>\n')
+          print("Applied MONO.WALL Android icons across all densities!")
+          PY
+
       - name: Build Debug APK
         working-directory: android
         run: |
